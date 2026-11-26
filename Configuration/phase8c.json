@@ -1,0 +1,13 @@
+{
+  "version": "8C.0",
+  "protocol": "lora-accounting-proposed-1",
+  "evidence_domain": "SYNTHETIC_ACCOUNTING_TEST",
+  "window_eligible_attempts": 10,
+  "physical_admission": false,
+  "hardware_access": false,
+  "serial_enumeration": false,
+  "radio_control": false,
+  "training": false,
+  "model_updates": false,
+  "firmware_changes": false
+}

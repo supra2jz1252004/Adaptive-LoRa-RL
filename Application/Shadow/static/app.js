@@ -1,0 +1,40 @@
+"use strict";
+const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const number=(v,suffix="")=>v==null?"UNKNOWN":Number(v).toFixed(1)+suffix;
+const percent=v=>v==null?"UNKNOWN":Math.round(v*100)+"%";
+const tuple=c=>c?`SF${c.sf} · ${c.bandwidth_khz} kHz · CR ${c.coding_rate} · ${c.tx_power_dbm} dBm`:"No compatible observation / recommendation";
+function metric(label,value,detail){return `<div class="metric"><div class="label">${esc(label)}</div><div class="value">${esc(value)}</div><div class="detail">${esc(detail)}</div></div>`;}
+function draw(state){
+ const s=state.summary,w=state.window,mock=s.source_mode==="MOCK_SYNTHETIC",e=state.last_event;
+ $("provenance").textContent="NO RADIO CONTROL · "+s.source_mode+" · "+s.evidence_label;
+ $("provenance").className="provenance"+(mock?"":" historical");
+ $("metric-label").textContent=s.evidence_label+" · All values below belong to this evidence mode.";
+ $("mode").value=s.source_mode;$("speed").value=state.speed;
+ $("status").textContent=state.playback_status;$("progress").textContent=`${s.consumed_events} / ${s.total_source_events} source events · ${s.window_count} closed windows`;
+ $("regime").textContent=mock?(e?.regime?"Synthetic regime: "+e.regime:"3-minute scripted scenario · seed 8100"):(e?"Recorded run: "+e.source_run_id:"Exploratory archive · 44 runs");
+ $("window-status").textContent=w?`${state.open_window?"OPEN / INCOMPLETE":w.complete?"COMPLETE":"PARTIAL"} · ${w.attempts}/10 attempts · target 90%`:"10-attempt windows · target 90%";
+ $("metrics").innerHTML=metric("REPRESENTED ATTEMPTS",s.attempts,mock?"Explicit synthetic attempt ledger":"Legacy recorded attempts; denominator unverified")+
+ metric("RECEIVED PACKETS",s.received,mock?"Synthetic successful outcomes":"Recorded direct receptions")+
+ metric(mock?"EXPLICIT SYNTHETIC LOSSES":"LEGACY INFERRED LOSSES",mock?s.explicit_synthetic_losses:s.legacy_inferred_losses,mock?"No RX signals assigned to losses":"Inference; not a verified TX-attempt ledger")+
+ metric("UNKNOWN / CENSORED",mock?"0":"UNKNOWN",mock?"No unknown synthetic attempts":`${s.unknown_intervals} unknown intervals; ${s.censored_represented_attempts} censored rows`)+
+ metric(mock?"WINDOW SYNTHETIC PDR":"VERIFIED PDR",percent(w?.verified_pdr),mock?"Observed fraction; no statistical guarantee":"Legacy window estimate: "+percent(w?.legacy_recorded_attempt_estimate))+
+ metric(mock?"CURRENT LOSS BURST":"VERIFIED LOSS BURST",mock?(e?state.summary.ended?w?.current_loss_burst??0:state.current_loss_burst??w?.current_loss_burst??0:0):"UNKNOWN",mock?"Explicit synthetic misses":"Legacy recorded burst: "+(w?.legacy_recorded_loss_burst??"UNKNOWN"))+
+ metric("MEAN RX RSSI",number(w?.rssi.mean," dBm"),`${w?.rssi.count??0} supported RX measurements in shown window`)+
+ metric("MEAN RX SNR",number(w?.snr.mean," dB"),`${w?.snr.count??0} supported RX measurements in shown window`);
+ $("observed").textContent=state.observed_configuration==null?"Unknown / awaiting evidence":"Catalog #"+state.observed_configuration;
+ $("tuple").textContent=tuple(e?.configuration);
+ const rx=state.last_received;$("last-rx").textContent=rx?`Last received: #${rx.packet_id} · ${rx.timestamp??("synthetic t="+rx.logical_time_s+" s")}`:"Last received packet: none";
+ $("policies").innerHTML=state.recommendations.map(r=>`<article class="policy"><h3>${esc(r.policy)}</h3><div class="recommendation">${r.recommended_configuration==null?"Unavailable":"Catalog #"+r.recommended_configuration}</div><div class="tuple">${esc(tuple(r.configuration))}</div><p class="reason">${esc(r.reason)}</p><p class="support">${esc(r.support)}</p><div class="comparison">${r.differs_from_observed==null?"No comparison available":r.differs_from_observed?"DIFFERS FROM OBSERVED · NOT APPLIED":"MATCHES OBSERVED · RECOMMENDATION ONLY"}</div><div class="detail-model">${r.q_value!=null?`Q ${number(r.q_value)} · ${r.visits} visits · simulator estimate`:r.posterior?`Posterior mean ${number(r.posterior.posterior_mean)} · effective evidence ${number(r.posterior.effective_evidence)} · ${r.feasible_count} feasible arms`:r.observational_counters?`Observed dwell ${r.observational_counters.dwell} · bad streak ${r.observational_counters.bad} · good streak ${r.observational_counters.good}`:""}</div><div class="detail-model">${esc(r.window_id?"Based on "+r.window_id:"Awaiting a complete supported window")}</div></article>`).join("");
+ $("timeline-label").textContent=(mock?"Teal: synthetic received · gray: synthetic lost":"Teal: recorded received · amber: inferred lost · outlined: quarantined")+" · "+s.evidence_label;
+ $("timeline").innerHTML=state.recent_attempts.map(a=>`<span class="attempt ${a.received?"":mock?"lost":"inferred"} ${a.quarantined?"quarantined":""}" title="${esc('#'+a.packet_id+' '+a.evidence_type+' | '+a.evidence_label)}"></span>`).join("");
+ $("chart-label").textContent=(mock?"Synthetic PDR · dashed: 90% target":"Legacy recorded-attempt estimate · VERIFIED PDR: UNKNOWN")+" · "+(mock?"NOT PHYSICAL MEASUREMENT":"Censored evidence");
+ const values=state.windows.map(x=>mock?x.verified_pdr:x.legacy_recorded_attempt_estimate),points=values.map((v,i)=>`${35+i*550/Math.max(1,values.length-1)},${110-90*v}`).join(" ");
+ $("pdr-chart").innerHTML=`<path d="M35 20V110H590" fill="none" stroke="#bbcdd1"/><path d="M35 29H590" stroke="#94aca5" stroke-dasharray="5 5"/><text x="0" y="24" font-size="11" fill="#657b83">100%</text><text x="9" y="112" font-size="11" fill="#657b83">0%</text><text x="250" y="129" font-size="10" fill="#657b83">closed windows (chronological)</text><polyline points="${points}" fill="none" stroke="${mock?"#188776":"#b9852b"}" stroke-width="2.5"/>`+values.map((v,i)=>`<circle cx="${35+i*550/Math.max(1,values.length-1)}" cy="${110-90*v}" r="3" fill="${mock?"#188776":"#b9852b"}"/>`).join("");
+ $("event-log").innerHTML=state.events.map(r=>{const d=r.data;let detail=r.kind==="PACKET"?`#${d.packet_id} · ${d.evidence_type} · observed #${d.observed_configuration} · RSSI ${number(d.rssi_dbm)} / SNR ${number(d.snr_db)}`:r.kind==="RECOMMENDATION"?`${d.policy} → ${d.recommended_configuration??"unavailable"} · ${d.reason} · never applied`:r.kind==="WINDOW_CLOSED"?`${d.window_id} · ${d.complete?"complete":"partial"} · PDR ${percent(d.verified_pdr)} · RX ${d.received}/${d.attempts}`:r.kind==="OBSERVATION_BOUNDARY"?`${d.source_run_id} · ${d.reason}`:r.kind==="END_OF_REPLAY"?"Replay complete. Export the complete trace or Reset to replay.":d.quality?.reason??"Offline source session";return `<tr><td>${r.log_index}</td><td>${esc(r.kind)}</td><td>${esc(detail)}</td><td>${esc(r.evidence_label)}</td></tr>`;}).join("");
+ document.querySelectorAll("button[data-command]").forEach(b=>{const c=b.dataset.command;b.disabled=c==="start"?state.playback_status!=="READY":c==="pause"?state.playback_status!=="RUNNING":c==="resume"?state.playback_status!=="PAUSED":["step","window"].includes(c)?state.playback_status==="ENDED":false;});
+ $("export").hidden=!state.last_export;if(state.last_export)$("export").textContent=(state.last_export.partial?"Partial consumed trace":"Complete trace")+" saved: "+state.last_export.path;
+}
+let busy=false;
+async function request(command,value){if(!command&&busy)return;while(busy)await new Promise(resolve=>setTimeout(resolve,20));busy=true;try{const response=await fetch(command?"/api/control":"/api/state",command?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({command,value})}:{});const state=await response.json();if(!response.ok)throw Error(state.error);draw(state);$("error").hidden=true;}catch(error){$("error").textContent="Offline dashboard connection: "+error.message;$("error").hidden=false;}finally{busy=false;}}
+document.querySelectorAll("button[data-command]").forEach(b=>b.addEventListener("click",()=>request(b.dataset.command)));
+$("mode").addEventListener("change",e=>request("mode",e.target.value));$("speed").addEventListener("change",e=>request("speed",Number(e.target.value)));request();setInterval(()=>request(),500);

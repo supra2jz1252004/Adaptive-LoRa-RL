@@ -1,0 +1,65 @@
+{
+  "version": "final-demo-1.0.1",
+  "tags": {
+    "TX": 1554186083,
+    "RX": 2253391383
+  },
+  "key_fingerprint_sha256": "16db2e8e26c74392d2bdb1f75cd4311d6b8f12362453fe9c2c66697dbf9142cd",
+  "frequency_hz": 433920000,
+  "configs": [
+    1,
+    25
+  ],
+  "startup": "PASSIVE RECEIVE / DISARMED",
+  "physical_qualification": false,
+  "flashed": false,
+  "source_sha256": {
+    "RX/RX.ino": "d6d9f8dceb9fcd11358eb01d7741de294b2330f862000a173e09dd4133858b1e",
+    "TX/TX.ino": "b8e2ab7aa64b894c8dda958fb1fab5847b849c91da0063a1194b4fed431230b6",
+    "Shared/library.properties": "25770b218449e4bfac71f3d99e1a1d1dda30b49c7db06bbae6bf30a1faca7a06",
+    "Shared/src/FinalBuild.h": "93fadae2c2ff2bdd9f25a087e10214cf452b5253a66c713945ef289d034283ce",
+    "Shared/src/FinalProtocol.h": "af50742352c664a09445e58b77b550e1118326c0f37b2ee337155435280f0ea6",
+    "Shared/src/FinalRuntime.h": "fecdaec66093af66450e4357810a4c137818ec1d097a95c53f0fe56ca92d74b1"
+  },
+  "toolchain": {
+    "arduino_cli": "1.5.1",
+    "esp32_core": "3.3.11",
+    "fqbn": "esp32:esp32:esp32",
+    "LoRa": "pinned project LoRa_0.8.0_ldro1, installed library unchanged"
+  },
+  "offline_compile": {
+    "TX": {
+      "success": true,
+      "images": {
+        "Builds/TX/boot_app0.bin": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+        "Builds/TX/TX.ino.bin": "d2fee5a57aa277de6d4cd4a459b557de330bb7f640a1fb22df38d7bc2721fd36",
+        "Builds/TX/TX.ino.bootloader.bin": "427f96e10c620c4f062dab15da54fc45494d897e8397ae6f3aecc98c42d7e379",
+        "Builds/TX/TX.ino.merged.bin": "63bdb1826ad44423f12c382b022e91e9eda03b6bd127fb7a8f6a91ede5a48d65",
+        "Builds/TX/TX.ino.partitions.bin": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+      },
+      "flashed": false,
+      "summary": [
+        "Sketch uses 306744 bytes (23%) of program storage space. Maximum is 1310720 bytes.",
+        "Global variables use 26636 bytes (8%) of dynamic memory, leaving 301044 bytes for local variables. Maximum is 327680 bytes."
+      ]
+    },
+    "RX": {
+      "success": true,
+      "images": {
+        "Builds/RX/boot_app0.bin": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+        "Builds/RX/RX.ino.bin": "6e97fa27955d48d1bd12ac4ab931c831fa9ca74d1f929f9c29a01749f2317896",
+        "Builds/RX/RX.ino.bootloader.bin": "427f96e10c620c4f062dab15da54fc45494d897e8397ae6f3aecc98c42d7e379",
+        "Builds/RX/RX.ino.merged.bin": "bb30f1d602563cf6fa43888aa1d26681df3d8bef52893737faf8c3ea81020cca",
+        "Builds/RX/RX.ino.partitions.bin": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+      },
+      "flashed": false,
+      "summary": [
+        "Sketch uses 325344 bytes (24%) of program storage space. Maximum is 1310720 bytes.",
+        "Global variables use 26700 bytes (8%) of dynamic memory, leaving 300980 bytes for local variables. Maximum is 327680 bytes."
+      ]
+    }
+  },
+  "changes": [
+    "Explicit RF authorization latch; startup/disarm/expiry cannot become armed through millis signed-wrap arithmetic."
+  ]
+}

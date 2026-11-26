@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "mode": "MOCK",
+  "target_pdr": 0.9,
+  "serial_port": null,
+  "baudrate": 115200,
+  "read_timeout_seconds": 0.2,
+  "max_line_bytes": 512,
+  "max_inferred_gap": 4096,
+  "max_anchor_age_seconds": 10.0,
+  "legacy_interval_seconds": 2.0,
+  "storage_relative_path": "Data/Sessions",
+  "action_space_status": "provisional"
+}

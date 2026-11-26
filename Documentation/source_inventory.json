@@ -1,0 +1,86 @@
+[
+  {
+    "source_path": "C:\\Users\\Supratim Das\\OneDrive\\Desktop\\LoRa_Dataset\\dataset_recorder.py",
+    "project_path": "Firmware/Stable_Backup/LoRa_Dataset/dataset_recorder.py",
+    "bytes": 43163,
+    "modified_local": "2026-09-12T20:16:40.973569",
+    "sha256": "408ca9b0e44f9f0e84a1c99e1e6c73e06fe3bab377f2db36edb703d488864146"
+  },
+  {
+    "source_path": "C:\\Users\\Supratim Das\\OneDrive\\Desktop\\LoRa_Dataset\\indoor_dataset.csv",
+    "project_path": "Data/Raw/indoor_dataset.csv",
+    "bytes": 133916,
+    "modified_local": "2026-09-12T20:56:36.254965",
+    "sha256": "414699cf70f1c7cdad62ce29a42cc427ee7c3dc077dc108786efafc698590718"
+  },
+  {
+    "source_path": "C:\\Users\\Supratim Das\\OneDrive\\Desktop\\LoRa_Dataset\\test_receiver.py",
+    "project_path": "Firmware/Stable_Backup/LoRa_Dataset/test_receiver.py",
+    "bytes": 285,
+    "modified_local": "2026-09-11T19:48:24.208396",
+    "sha256": "8693307b258fc6521dc41345a45a795da99dd502bdc2b6950f015ac6657f1a81"
+  },
+  {
+    "source_path": "C:\\Users\\Supratim Das\\OneDrive\\Desktop\\IoT\\LoRa with RL\\ESP32_BT_Test\\ESP32_BT_Test.ino",
+    "project_path": "Firmware/Stable_Backup/LoRa with RL/ESP32_BT_Test/ESP32_BT_Test.ino",
+    "bytes": 482,
+    "modified_local": "2026-09-03T23:45:27.926473",
+    "sha256": "32449b596d882c9cc952cb73786498a3c5173d0073f200e6fc94020b44eab12b"
+  },
+  {
+    "source_path": "C:\\Users\\Supratim Das\\OneDrive\\Desktop\\IoT\\LoRa with RL\\ESP32_Test\\ESP32_Test.ino",
+    "project_path": "Firmware/Stable_Backup/LoRa with RL/ESP32_Test/ESP32_Test.ino",
+    "bytes": 133,
+    "modified_local": "2026-09-03T23:31:43.438343",
+    "sha256": "34a2cd36693ae49f6b1bfb67ae08115b4531d21ab87fd8905c7d729e91cd6526"
+  },
+  {
+    "source_path": "C:\\Users\\Supratim Das\\OneDrive\\Desktop\\IoT\\LoRa with RL\\ESP32_WiFi_Test\\ESP32_WiFi_Test.ino",
+    "project_path": "Firmware/Stable_Backup/LoRa with RL/ESP32_WiFi_Test/ESP32_WiFi_Test.ino",
+    "bytes": 474,
+    "modified_local": "2026-09-03T23:39:34.353808",
+    "sha256": "a66617959c63aadc0847c68f206290414efe3e22b101291c9384e68674c742a4"
+  },
+  {
+    "source_path": "C:\\Users\\Supratim Das\\OneDrive\\Desktop\\IoT\\LoRa with RL\\NEO6M_Test\\NEO6M_Test.ino",
+    "project_path": "Firmware/Stable_Backup/LoRa with RL/NEO6M_Test/NEO6M_Test.ino",
+    "bytes": 2863,
+    "modified_local": "2026-09-10T22:58:51.393023",
+    "sha256": "53a5223f08ef655a55225012d9deef7b45241341c62b3980691d3fb4373e467e"
+  },
+  {
+    "source_path": "C:\\Users\\Supratim Das\\OneDrive\\Desktop\\IoT\\LoRa with RL\\Receiver\\Receiver.ino",
+    "project_path": "Firmware/Stable_Backup/LoRa with RL/Receiver/Receiver.ino",
+    "bytes": 5615,
+    "modified_local": "2026-09-11T19:36:11.810519",
+    "sha256": "17d4a23730c0f795ee698a79d6571be05e5072afcfa08445354e78e142b0dc3d"
+  },
+  {
+    "source_path": "C:\\Users\\Supratim Das\\OneDrive\\Desktop\\IoT\\LoRa with RL\\Receiver_WirelessConfig\\Receiver_WirelessConfig.ino",
+    "project_path": "Firmware/Stable_Backup/LoRa with RL/Receiver_WirelessConfig/Receiver_WirelessConfig.ino",
+    "bytes": 12189,
+    "modified_local": "2026-09-12T14:47:36.636000",
+    "sha256": "1f5942edf2b69e4ea98f5dcec8059ee83964509ec93e12a50f97fe73d5561a30"
+  },
+  {
+    "source_path": "C:\\Users\\Supratim Das\\OneDrive\\Desktop\\IoT\\LoRa with RL\\SX1278_Test\\SX1278_Test.ino",
+    "project_path": "Firmware/Stable_Backup/LoRa with RL/SX1278_Test/SX1278_Test.ino",
+    "bytes": 1043,
+    "modified_local": "2026-09-08T15:30:53.698831",
+    "sha256": "1f3901355bd477b69bc8621d74edc93ff4ade2385ddcf390d89a21d728bc7459"
+  },
+  {
+    "source_path": "C:\\Users\\Supratim Das\\OneDrive\\Desktop\\IoT\\LoRa with RL\\Transmitter\\Transmitter.ino",
+    "project_path": "Firmware/Stable_Backup/LoRa with RL/Transmitter/Transmitter.ino",
+    "bytes": 6196,
+    "modified_local": "2026-09-11T22:52:46.546793",
+    "sha256": "a80bf1982261af6ec7301c819a10c945260bcea07038f1575f34e709d2ac6131"
+  },
+  {
+    "source_path": "C:\\Users\\Supratim Das\\OneDrive\\Desktop\\IoT\\LoRa with RL\\Transmitter_WirelessConfig\\Transmitter_WirelessConfig.ino",
+    "project_path": "Firmware/Stable_Backup/LoRa with RL/Transmitter_WirelessConfig/Transmitter_WirelessConfig.ino",
+    "bytes": 9233,
+    "modified_local": "2026-09-12T14:47:41.078000",
+    "sha256": "46b0a945e3d3209ca20c80c5be0e73f2f9d00557d8ec4e3a4d62ec6c41266ab9"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "target": 0.90,
+  "min_attempts": 50,
+  "min_windows": 5,
+  "min_sessions": 2,
+  "recent_windows": 30,
+  "stale_seconds": 3600,
+  "min_dwell_windows": 3,
+  "improvement_fraction": 0.10,
+  "exploration_interval_windows": 6
+}

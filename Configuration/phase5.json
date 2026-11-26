@@ -1,0 +1,42 @@
+{
+  "configuration_version": "5.0",
+  "primary_window": 10,
+  "sensitivity_windows": [5, 20],
+  "attempts_per_regime": 60,
+  "scenarios": {
+    "GRADUAL": ["STRONG", "MODERATE", "WEAK", "VERY_WEAK", "OUTAGE", "RECOVERY"],
+    "ABRUPT": ["STRONG", "OUTAGE", "VERY_WEAK", "WEAK", "MODERATE", "RECOVERY"],
+    "FLUCTUATING": ["MODERATE", "STRONG", "WEAK", "RECOVERY", "OUTAGE", "RECOVERY"]
+  },
+  "seeds": {
+    "TRAIN": [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011],
+    "VALIDATION": [2000, 2001, 2002, 2003, 2004, 2005],
+    "TEST": [3000, 3001, 3002, 3003, 3004, 3005, 3006, 3007, 3008, 3009, 3010, 3011]
+  },
+  "fixed_ids": [1, 27, 63],
+  "best_fixed_candidates": "ALL_72_CANONICAL",
+  "selection_window": 10,
+  "selection_order": ["target_window_fraction_desc", "simulated_pdr_desc", "outage_fraction_asc", "mean_airtime_asc", "catalog_id_asc"],
+  "rule": {
+    "target": 0.9,
+    "downshift_target": 0.95,
+    "bad_windows": 2,
+    "good_windows": 3,
+    "minimum_dwell_windows": 2,
+    "minimum_downshift_attempts": 30
+  },
+  "reward": {
+    "target": 0.9,
+    "shortfall_multiplier": 4.0,
+    "payload_bytes": 32,
+    "airtime_weight": 1.0,
+    "energy_weight": 0.0,
+    "switching_weight": 0.0
+  },
+  "recovery_consecutive_target_windows": 2,
+  "high_cost_threshold": 0.5,
+  "tuning_performed": false,
+  "physical_measurements": false,
+  "hardware_access": false,
+  "interpretation": "SIMULATED - NOT PHYSICAL MEASUREMENT; no final algorithm winner"
+}

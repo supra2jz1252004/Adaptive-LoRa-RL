@@ -1,0 +1,64 @@
+{
+  "version": "final-demo-1.0.0",
+  "tags": {
+    "TX": 1854665064,
+    "RX": 1309983184
+  },
+  "key_fingerprint_sha256": "16db2e8e26c74392d2bdb1f75cd4311d6b8f12362453fe9c2c66697dbf9142cd",
+  "frequency_hz": 433920000,
+  "configs": [
+    1,
+    25
+  ],
+  "startup": "PASSIVE RECEIVE / DISARMED",
+  "physical_qualification": false,
+  "flashed": false,
+  "source_sha256": {
+    "RX/RX.ino": "d6d9f8dceb9fcd11358eb01d7741de294b2330f862000a173e09dd4133858b1e",
+    "Shared/library.properties": "e509ca7f3c05e96107cbda6f1d13101709830f1a0df71eceb145ad08da1171c2",
+    "TX/TX.ino": "b8e2ab7aa64b894c8dda958fb1fab5847b849c91da0063a1194b4fed431230b6",
+    "Shared/src/FinalBuild.h": "37a58e22001990b70fdf99f8dcee592913a48a64c21dbd55e92f041a00cdf4a6",
+    "Shared/src/FinalProtocol.h": "f6e91868ec967ad574ffbc808bc42cbe20ce72822eaf55f7369fca306c165da3",
+    "Shared/src/FinalRuntime.h": "c4c1bedf47a76fc15fae3a2f837d0ef1f0fe7845477d275b706b6d3734e054aa"
+  },
+  "toolchain": {
+    "arduino_cli": "1.5.1",
+    "esp32_core": "3.3.11",
+    "fqbn": "esp32:esp32:esp32",
+    "LoRa": "pinned project LoRa_0.8.0_ldro1, installed library unchanged"
+  },
+  "offline_compile": {
+    "TX": {
+      "success": true,
+      "images": {
+        "Builds/TX/boot_app0.bin": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+        "Builds/TX/TX.ino.bin": "c379cf64d6e21b236a1be72070c0cd49498445f313585436233f8c7e12ff708d",
+        "Builds/TX/TX.ino.bootloader.bin": "427f96e10c620c4f062dab15da54fc45494d897e8397ae6f3aecc98c42d7e379",
+        "Builds/TX/TX.ino.merged.bin": "ac17ddd92e117d8d67867692dbf07642d1d7d90ddb787349780cf0e1c0c0b4a9",
+        "Builds/TX/TX.ino.partitions.bin": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+      },
+      "summary": [
+        "Sketch uses 306672 bytes (23%) of program storage space. Maximum is 1310720 bytes.",
+        "Global variables use 26636 bytes (8%) of dynamic memory, leaving 301044 bytes for local variables. Maximum is 327680 bytes."
+      ],
+      "warnings": [],
+      "flashed": false
+    },
+    "RX": {
+      "success": true,
+      "images": {
+        "Builds/RX/boot_app0.bin": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+        "Builds/RX/RX.ino.bin": "34fcca3d059a77cedbbdc2777bfd102bbf4fcfd90e2365691b11ddb5c188846b",
+        "Builds/RX/RX.ino.bootloader.bin": "427f96e10c620c4f062dab15da54fc45494d897e8397ae6f3aecc98c42d7e379",
+        "Builds/RX/RX.ino.merged.bin": "2fc277196b7ab9e7b8033d0aacc6313151ec999208bd1f29413406ff3790e8d0",
+        "Builds/RX/RX.ino.partitions.bin": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+      },
+      "summary": [
+        "Sketch uses 325284 bytes (24%) of program storage space. Maximum is 1310720 bytes.",
+        "Global variables use 26700 bytes (8%) of dynamic memory, leaving 300980 bytes for local variables. Maximum is 327680 bytes."
+      ],
+      "warnings": [],
+      "flashed": false
+    }
+  }
+}

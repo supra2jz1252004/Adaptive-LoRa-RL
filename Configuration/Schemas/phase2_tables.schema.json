@@ -1,0 +1,1306 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phase 2 table row schemas",
+  "schema_version": "2.0",
+  "$defs": {
+    "attempt_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_name",
+        "schema_version",
+        "pipeline_version",
+        "record_id",
+        "generated_utc",
+        "source_file",
+        "source_sha256",
+        "source_session_id",
+        "source_run_id",
+        "source_ref",
+        "config_hash",
+        "pipeline_config_hash",
+        "evidence_domain",
+        "lineage",
+        "config_id",
+        "sf",
+        "bandwidth_khz",
+        "coding_rate_denominator",
+        "tx_power_dbm",
+        "segment_id",
+        "packet_id",
+        "evidence_type",
+        "is_attempt",
+        "legacy_received",
+        "timestamp",
+        "floor",
+        "place",
+        "gps_fix",
+        "latitude",
+        "longitude",
+        "satellites",
+        "rssi_dbm",
+        "snr_db",
+        "gps_quality",
+        "quarantined",
+        "window_admissible",
+        "reason",
+        "original_row"
+      ],
+      "properties": {
+        "schema_name": {
+          "type": "string",
+          "description": "Table schema name.",
+          "const": "attempt_evidence"
+        },
+        "schema_version": {
+          "type": "string",
+          "description": "Table schema version.",
+          "const": "2.0"
+        },
+        "pipeline_version": {
+          "type": "string",
+          "description": "Producer pipeline version.",
+          "const": "0.2.0"
+        },
+        "record_id": {
+          "type": "string",
+          "description": "Stable content-derived row identifier."
+        },
+        "generated_utc": {
+          "type": "string",
+          "description": "UTC generation time; retained on an identical rerun."
+        },
+        "source_file": {
+          "type": "string",
+          "description": "Primary project-relative source file; additional sources are in lineage."
+        },
+        "source_sha256": {
+          "type": "string",
+          "description": "SHA-256 of exact original primary source bytes."
+        },
+        "source_session_id": {
+          "type": "string",
+          "description": "Original session ID, or explicitly synthetic historical file container ID."
+        },
+        "source_run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Original run ID; null for session-only records."
+        },
+        "source_ref": {
+          "type": "string",
+          "description": "Primary reference: csv physical line, JSONL physical line, or document."
+        },
+        "config_hash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "SHA-256 of radio tuple [SF,BW kHz,CR denominator,power dBm]; null when unknown/multiple."
+        },
+        "pipeline_config_hash": {
+          "type": "string",
+          "description": "SHA-256 of canonical pipeline policy JSON."
+        },
+        "evidence_domain": {
+          "type": "string",
+          "description": "HISTORICAL, SIMULATED or LIVE_EXPLORATORY; domains are never pooled in reports."
+        },
+        "lineage": {
+          "type": "array",
+          "description": "Objects with source_file, source_sha256, source_ref, session_id, run_id, packet_id. Exact original references."
+        },
+        "config_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Legacy configuration index 1..72, not an RL action."
+        },
+        "sf": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Spreading factor."
+        },
+        "bandwidth_khz": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Bandwidth in kHz."
+        },
+        "coding_rate_denominator": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Denominator of coding rate 4/N."
+        },
+        "tx_power_dbm": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Configured transmit power dBm; not a measured power."
+        },
+        "segment_id": {
+          "type": "string",
+          "description": "Stable safe-continuity segment; label changes also split segments."
+        },
+        "packet_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Original or explicitly inferred uint32 ID; null for unknown intervals."
+        },
+        "evidence_type": {
+          "type": "string",
+          "description": "Classification; UNKNOWN_CENSORED is never an attempt or a loss.",
+          "enum": [
+            "DIRECT_RECEIVED",
+            "DISCONTINUITY",
+            "DUPLICATE",
+            "EXPLICIT_ATTEMPT_MISSED",
+            "LEGACY_INFERRED_UNVERIFIED",
+            "PRESTART_EXCLUDED",
+            "REJECTED_INPUT",
+            "SEQUENCE_GAP_INFERRED",
+            "TIMING_INFERRED",
+            "UNKNOWN_CENSORED"
+          ]
+        },
+        "is_attempt": {
+          "type": "boolean",
+          "description": "Whether admitted to the recorded-attempt denominator."
+        },
+        "legacy_received": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Unchanged original CSV 0/1 designation; null for new sessions."
+        },
+        "timestamp": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Original observation timestamp, unconverted; no timestamps invented for losses."
+        },
+        "floor": {
+          "type": "string",
+          "description": "Original recorded label; not a verified physical position."
+        },
+        "place": {
+          "type": "string",
+          "description": "Original place label."
+        },
+        "gps_fix": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Original/decoded GPS fix 0/1; null if unavailable."
+        },
+        "latitude": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Original/decoded latitude degrees; retained even if questionable."
+        },
+        "longitude": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Original/decoded longitude degrees; retained even if questionable."
+        },
+        "satellites": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Original/decoded satellite count."
+        },
+        "rssi_dbm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Decoded RSSI dBm; null on all non-reception records."
+        },
+        "snr_db": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Decoded SNR dB; null on all non-reception records."
+        },
+        "gps_quality": {
+          "type": "string",
+          "description": "NO_FIX, GPS_REVIEW_REQUIRED, UNVERIFIED_FIX, or NOT_AVAILABLE. No distance admission."
+        },
+        "quarantined": {
+          "type": "boolean",
+          "description": "Inherited pilot quarantine, based on protocol adequacy, never PDR."
+        },
+        "window_admissible": {
+          "type": "boolean",
+          "description": "Admitted attempt outside pilot quarantine; does not imply learning eligibility."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Evidence admission or exclusion explanation."
+        },
+        "original_row": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "All original CSV strings unchanged; null for journal-derived evidence."
+        }
+      }
+    },
+    "transport_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_name",
+        "schema_version",
+        "pipeline_version",
+        "record_id",
+        "generated_utc",
+        "source_file",
+        "source_sha256",
+        "source_session_id",
+        "source_run_id",
+        "source_ref",
+        "config_hash",
+        "pipeline_config_hash",
+        "evidence_domain",
+        "lineage",
+        "event_kind",
+        "observed_monotonic",
+        "epoch_id",
+        "payload"
+      ],
+      "properties": {
+        "schema_name": {
+          "type": "string",
+          "description": "Table schema name.",
+          "const": "transport_event"
+        },
+        "schema_version": {
+          "type": "string",
+          "description": "Table schema version.",
+          "const": "2.0"
+        },
+        "pipeline_version": {
+          "type": "string",
+          "description": "Producer pipeline version.",
+          "const": "0.2.0"
+        },
+        "record_id": {
+          "type": "string",
+          "description": "Stable content-derived row identifier."
+        },
+        "generated_utc": {
+          "type": "string",
+          "description": "UTC generation time; retained on an identical rerun."
+        },
+        "source_file": {
+          "type": "string",
+          "description": "Primary project-relative source file; additional sources are in lineage."
+        },
+        "source_sha256": {
+          "type": "string",
+          "description": "SHA-256 of exact original primary source bytes."
+        },
+        "source_session_id": {
+          "type": "string",
+          "description": "Original session ID, or explicitly synthetic historical file container ID."
+        },
+        "source_run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Original run ID; null for session-only records."
+        },
+        "source_ref": {
+          "type": "string",
+          "description": "Primary reference: csv physical line, JSONL physical line, or document."
+        },
+        "config_hash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "SHA-256 of radio tuple [SF,BW kHz,CR denominator,power dBm]; null when unknown/multiple."
+        },
+        "pipeline_config_hash": {
+          "type": "string",
+          "description": "SHA-256 of canonical pipeline policy JSON."
+        },
+        "evidence_domain": {
+          "type": "string",
+          "description": "HISTORICAL, SIMULATED or LIVE_EXPLORATORY; domains are never pooled in reports."
+        },
+        "lineage": {
+          "type": "array",
+          "description": "Objects with source_file, source_sha256, source_ref, session_id, run_id, packet_id. Exact original references."
+        },
+        "event_kind": {
+          "type": "string",
+          "description": "Original event kind, including accounting/diagnostic records."
+        },
+        "observed_monotonic": {
+          "type": "number",
+          "description": "Original finite monotonic observation time."
+        },
+        "epoch_id": {
+          "type": "string",
+          "description": "Original host observation epoch, not proof of a physical boot."
+        },
+        "payload": {
+          "type": "object",
+          "description": "Original event payload; raw bytes retained as hex by the Phase 1 producer."
+        }
+      }
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_name",
+        "schema_version",
+        "pipeline_version",
+        "record_id",
+        "generated_utc",
+        "source_file",
+        "source_sha256",
+        "source_session_id",
+        "source_run_id",
+        "source_ref",
+        "config_hash",
+        "pipeline_config_hash",
+        "evidence_domain",
+        "lineage",
+        "session_kind",
+        "started_utc",
+        "completion_status",
+        "recovery_required",
+        "issues"
+      ],
+      "properties": {
+        "schema_name": {
+          "type": "string",
+          "description": "Table schema name.",
+          "const": "session"
+        },
+        "schema_version": {
+          "type": "string",
+          "description": "Table schema version.",
+          "const": "2.0"
+        },
+        "pipeline_version": {
+          "type": "string",
+          "description": "Producer pipeline version.",
+          "const": "0.2.0"
+        },
+        "record_id": {
+          "type": "string",
+          "description": "Stable content-derived row identifier."
+        },
+        "generated_utc": {
+          "type": "string",
+          "description": "UTC generation time; retained on an identical rerun."
+        },
+        "source_file": {
+          "type": "string",
+          "description": "Primary project-relative source file; additional sources are in lineage."
+        },
+        "source_sha256": {
+          "type": "string",
+          "description": "SHA-256 of exact original primary source bytes."
+        },
+        "source_session_id": {
+          "type": "string",
+          "description": "Original session ID, or explicitly synthetic historical file container ID."
+        },
+        "source_run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Original run ID; null for session-only records."
+        },
+        "source_ref": {
+          "type": "string",
+          "description": "Primary reference: csv physical line, JSONL physical line, or document."
+        },
+        "config_hash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "SHA-256 of radio tuple [SF,BW kHz,CR denominator,power dBm]; null when unknown/multiple."
+        },
+        "pipeline_config_hash": {
+          "type": "string",
+          "description": "SHA-256 of canonical pipeline policy JSON."
+        },
+        "evidence_domain": {
+          "type": "string",
+          "description": "HISTORICAL, SIMULATED or LIVE_EXPLORATORY; domains are never pooled in reports."
+        },
+        "lineage": {
+          "type": "array",
+          "description": "Objects with source_file, source_sha256, source_ref, session_id, run_id, packet_id. Exact original references."
+        },
+        "session_kind": {
+          "type": "string",
+          "description": "PHASE1_JOURNAL or HISTORICAL_FILE_CONTAINER (not a physical session)."
+        },
+        "started_utc": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Original start timestamp; null if historical physical start is unknown."
+        },
+        "completion_status": {
+          "type": "string",
+          "description": "Completed, absent, invalid, interrupted, or historical unknown."
+        },
+        "recovery_required": {
+          "type": "boolean",
+          "description": "Whether journal/completion defects require explicit recovery."
+        },
+        "issues": {
+          "type": "array",
+          "description": "Inspection findings; source evidence is never overwritten."
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_name",
+        "schema_version",
+        "pipeline_version",
+        "record_id",
+        "generated_utc",
+        "source_file",
+        "source_sha256",
+        "source_session_id",
+        "source_run_id",
+        "source_ref",
+        "config_hash",
+        "pipeline_config_hash",
+        "evidence_domain",
+        "lineage",
+        "segment_ids",
+        "attempts",
+        "received",
+        "inferred_lost",
+        "unknown_interval_count",
+        "denominator_complete",
+        "floor_labels",
+        "flags"
+      ],
+      "properties": {
+        "schema_name": {
+          "type": "string",
+          "description": "Table schema name.",
+          "const": "run"
+        },
+        "schema_version": {
+          "type": "string",
+          "description": "Table schema version.",
+          "const": "2.0"
+        },
+        "pipeline_version": {
+          "type": "string",
+          "description": "Producer pipeline version.",
+          "const": "0.2.0"
+        },
+        "record_id": {
+          "type": "string",
+          "description": "Stable content-derived row identifier."
+        },
+        "generated_utc": {
+          "type": "string",
+          "description": "UTC generation time; retained on an identical rerun."
+        },
+        "source_file": {
+          "type": "string",
+          "description": "Primary project-relative source file; additional sources are in lineage."
+        },
+        "source_sha256": {
+          "type": "string",
+          "description": "SHA-256 of exact original primary source bytes."
+        },
+        "source_session_id": {
+          "type": "string",
+          "description": "Original session ID, or explicitly synthetic historical file container ID."
+        },
+        "source_run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Original run ID; null for session-only records."
+        },
+        "source_ref": {
+          "type": "string",
+          "description": "Primary reference: csv physical line, JSONL physical line, or document."
+        },
+        "config_hash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "SHA-256 of radio tuple [SF,BW kHz,CR denominator,power dBm]; null when unknown/multiple."
+        },
+        "pipeline_config_hash": {
+          "type": "string",
+          "description": "SHA-256 of canonical pipeline policy JSON."
+        },
+        "evidence_domain": {
+          "type": "string",
+          "description": "HISTORICAL, SIMULATED or LIVE_EXPLORATORY; domains are never pooled in reports."
+        },
+        "lineage": {
+          "type": "array",
+          "description": "Objects with source_file, source_sha256, source_ref, session_id, run_id, packet_id. Exact original references."
+        },
+        "segment_ids": {
+          "type": "array",
+          "description": "Ordered derived segments, retaining this original run ID."
+        },
+        "attempts": {
+          "type": "integer",
+          "description": "Recorded admitted attempts including quarantined rows."
+        },
+        "received": {
+          "type": "integer",
+          "description": "Direct receptions."
+        },
+        "inferred_lost": {
+          "type": "integer",
+          "description": "Recorded missed attempts, with type distinctions in evidence table."
+        },
+        "unknown_interval_count": {
+          "type": "integer",
+          "description": "Number of explicit unknown markers; not number of lost packets."
+        },
+        "denominator_complete": {
+          "type": "boolean",
+          "description": "False: total physical transmissions cannot be certified by this pipeline."
+        },
+        "floor_labels": {
+          "type": "array",
+          "description": "Recorded floor labels in encounter order."
+        },
+        "flags": {
+          "type": "array",
+          "description": "Evidence-quality limitations."
+        }
+      }
+    },
+    "boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_name",
+        "schema_version",
+        "pipeline_version",
+        "record_id",
+        "generated_utc",
+        "source_file",
+        "source_sha256",
+        "source_session_id",
+        "source_run_id",
+        "source_ref",
+        "config_hash",
+        "pipeline_config_hash",
+        "evidence_domain",
+        "lineage",
+        "segment_before",
+        "segment_after",
+        "reason",
+        "physical_boot_confirmed",
+        "unknown_cardinality"
+      ],
+      "properties": {
+        "schema_name": {
+          "type": "string",
+          "description": "Table schema name.",
+          "const": "boundary"
+        },
+        "schema_version": {
+          "type": "string",
+          "description": "Table schema version.",
+          "const": "2.0"
+        },
+        "pipeline_version": {
+          "type": "string",
+          "description": "Producer pipeline version.",
+          "const": "0.2.0"
+        },
+        "record_id": {
+          "type": "string",
+          "description": "Stable content-derived row identifier."
+        },
+        "generated_utc": {
+          "type": "string",
+          "description": "UTC generation time; retained on an identical rerun."
+        },
+        "source_file": {
+          "type": "string",
+          "description": "Primary project-relative source file; additional sources are in lineage."
+        },
+        "source_sha256": {
+          "type": "string",
+          "description": "SHA-256 of exact original primary source bytes."
+        },
+        "source_session_id": {
+          "type": "string",
+          "description": "Original session ID, or explicitly synthetic historical file container ID."
+        },
+        "source_run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Original run ID; null for session-only records."
+        },
+        "source_ref": {
+          "type": "string",
+          "description": "Primary reference: csv physical line, JSONL physical line, or document."
+        },
+        "config_hash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "SHA-256 of radio tuple [SF,BW kHz,CR denominator,power dBm]; null when unknown/multiple."
+        },
+        "pipeline_config_hash": {
+          "type": "string",
+          "description": "SHA-256 of canonical pipeline policy JSON."
+        },
+        "evidence_domain": {
+          "type": "string",
+          "description": "HISTORICAL, SIMULATED or LIVE_EXPLORATORY; domains are never pooled in reports."
+        },
+        "lineage": {
+          "type": "array",
+          "description": "Objects with source_file, source_sha256, source_ref, session_id, run_id, packet_id. Exact original references."
+        },
+        "segment_before": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Segment ending at this boundary."
+        },
+        "segment_after": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Segment beginning at this boundary."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Reason inference/windows must stop."
+        },
+        "physical_boot_confirmed": {
+          "type": "boolean",
+          "description": "True only for an explicit simulated boot, never an ID heuristic."
+        },
+        "unknown_cardinality": {
+          "type": "boolean",
+          "description": "Whether unobserved attempts have unknown cardinality."
+        }
+      }
+    },
+    "run_quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_name",
+        "schema_version",
+        "pipeline_version",
+        "record_id",
+        "generated_utc",
+        "source_file",
+        "source_sha256",
+        "source_session_id",
+        "source_run_id",
+        "source_ref",
+        "config_hash",
+        "pipeline_config_hash",
+        "evidence_domain",
+        "lineage",
+        "status",
+        "reasons",
+        "quarantine_source",
+        "usable_for_learning",
+        "usable_for_evaluation"
+      ],
+      "properties": {
+        "schema_name": {
+          "type": "string",
+          "description": "Table schema name.",
+          "const": "run_quality"
+        },
+        "schema_version": {
+          "type": "string",
+          "description": "Table schema version.",
+          "const": "2.0"
+        },
+        "pipeline_version": {
+          "type": "string",
+          "description": "Producer pipeline version.",
+          "const": "0.2.0"
+        },
+        "record_id": {
+          "type": "string",
+          "description": "Stable content-derived row identifier."
+        },
+        "generated_utc": {
+          "type": "string",
+          "description": "UTC generation time; retained on an identical rerun."
+        },
+        "source_file": {
+          "type": "string",
+          "description": "Primary project-relative source file; additional sources are in lineage."
+        },
+        "source_sha256": {
+          "type": "string",
+          "description": "SHA-256 of exact original primary source bytes."
+        },
+        "source_session_id": {
+          "type": "string",
+          "description": "Original session ID, or explicitly synthetic historical file container ID."
+        },
+        "source_run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Original run ID; null for session-only records."
+        },
+        "source_ref": {
+          "type": "string",
+          "description": "Primary reference: csv physical line, JSONL physical line, or document."
+        },
+        "config_hash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "SHA-256 of radio tuple [SF,BW kHz,CR denominator,power dBm]; null when unknown/multiple."
+        },
+        "pipeline_config_hash": {
+          "type": "string",
+          "description": "SHA-256 of canonical pipeline policy JSON."
+        },
+        "evidence_domain": {
+          "type": "string",
+          "description": "HISTORICAL, SIMULATED or LIVE_EXPLORATORY; domains are never pooled in reports."
+        },
+        "lineage": {
+          "type": "array",
+          "description": "Objects with source_file, source_sha256, source_ref, session_id, run_id, packet_id. Exact original references."
+        },
+        "status": {
+          "type": "string",
+          "description": "Protocol/evidence status, independent of PDR.",
+          "enum": [
+            "ACCEPT_EXPLORATORY",
+            "CENSORED",
+            "FORMAL_EVALUATION_ELIGIBLE",
+            "MIXED_LOCATION",
+            "QUARANTINE_PILOT",
+            "REVIEW_REQUIRED"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "description": "Decision reasons and limitations."
+        },
+        "quarantine_source": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Exact prior decision source reference."
+        },
+        "usable_for_learning": {
+          "type": "boolean",
+          "description": "False until a separately approved experimental admission policy exists."
+        },
+        "usable_for_evaluation": {
+          "type": "boolean",
+          "description": "False; no formal evaluation admission in Phase 2."
+        }
+      }
+    },
+    "split_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_name",
+        "schema_version",
+        "pipeline_version",
+        "record_id",
+        "generated_utc",
+        "source_file",
+        "source_sha256",
+        "source_session_id",
+        "source_run_id",
+        "source_ref",
+        "config_hash",
+        "pipeline_config_hash",
+        "evidence_domain",
+        "lineage",
+        "group_run",
+        "group_session",
+        "group_day",
+        "group_route",
+        "assignment"
+      ],
+      "properties": {
+        "schema_name": {
+          "type": "string",
+          "description": "Table schema name.",
+          "const": "split_metadata"
+        },
+        "schema_version": {
+          "type": "string",
+          "description": "Table schema version.",
+          "const": "2.0"
+        },
+        "pipeline_version": {
+          "type": "string",
+          "description": "Producer pipeline version.",
+          "const": "0.2.0"
+        },
+        "record_id": {
+          "type": "string",
+          "description": "Stable content-derived row identifier."
+        },
+        "generated_utc": {
+          "type": "string",
+          "description": "UTC generation time; retained on an identical rerun."
+        },
+        "source_file": {
+          "type": "string",
+          "description": "Primary project-relative source file; additional sources are in lineage."
+        },
+        "source_sha256": {
+          "type": "string",
+          "description": "SHA-256 of exact original primary source bytes."
+        },
+        "source_session_id": {
+          "type": "string",
+          "description": "Original session ID, or explicitly synthetic historical file container ID."
+        },
+        "source_run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Original run ID; null for session-only records."
+        },
+        "source_ref": {
+          "type": "string",
+          "description": "Primary reference: csv physical line, JSONL physical line, or document."
+        },
+        "config_hash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "SHA-256 of radio tuple [SF,BW kHz,CR denominator,power dBm]; null when unknown/multiple."
+        },
+        "pipeline_config_hash": {
+          "type": "string",
+          "description": "SHA-256 of canonical pipeline policy JSON."
+        },
+        "evidence_domain": {
+          "type": "string",
+          "description": "HISTORICAL, SIMULATED or LIVE_EXPLORATORY; domains are never pooled in reports."
+        },
+        "lineage": {
+          "type": "array",
+          "description": "Objects with source_file, source_sha256, source_ref, session_id, run_id, packet_id. Exact original references."
+        },
+        "group_run": {
+          "type": "string",
+          "description": "All segments from one run must remain grouped."
+        },
+        "group_session": {
+          "type": "string",
+          "description": "Physical session where known, otherwise historical file container."
+        },
+        "group_day": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Original recorded calendar day; historical timezone not certified."
+        },
+        "group_route": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Explicit route if recorded; null otherwise, never inferred from floor."
+        },
+        "assignment": {
+          "type": "string",
+          "description": "UNASSIGNED: no training or splitting performed."
+        }
+      }
+    },
+    "decision_window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_name",
+        "schema_version",
+        "pipeline_version",
+        "record_id",
+        "generated_utc",
+        "source_file",
+        "source_sha256",
+        "source_session_id",
+        "source_run_id",
+        "source_ref",
+        "config_hash",
+        "pipeline_config_hash",
+        "evidence_domain",
+        "lineage",
+        "config_id",
+        "sf",
+        "bandwidth_khz",
+        "coding_rate_denominator",
+        "tx_power_dbm",
+        "window_id",
+        "segment_id",
+        "target_attempts",
+        "attempt_ids",
+        "start_attempt",
+        "end_attempt",
+        "floor",
+        "place",
+        "attempts",
+        "received",
+        "inferred_lost",
+        "explicit_missed",
+        "unknown_count",
+        "unknown_interval_count",
+        "pdr_observed",
+        "mean_rssi",
+        "median_rssi",
+        "min_rssi",
+        "mean_snr",
+        "median_snr",
+        "min_snr",
+        "maximum_consecutive_loss",
+        "no_reception",
+        "complete",
+        "partial_reason",
+        "evidence_quality",
+        "evidence_counts",
+        "censored",
+        "usable_for_learning",
+        "usable_for_evaluation"
+      ],
+      "properties": {
+        "schema_name": {
+          "type": "string",
+          "description": "Table schema name.",
+          "const": "decision_window"
+        },
+        "schema_version": {
+          "type": "string",
+          "description": "Table schema version.",
+          "const": "2.0"
+        },
+        "pipeline_version": {
+          "type": "string",
+          "description": "Producer pipeline version.",
+          "const": "0.2.0"
+        },
+        "record_id": {
+          "type": "string",
+          "description": "Stable content-derived row identifier."
+        },
+        "generated_utc": {
+          "type": "string",
+          "description": "UTC generation time; retained on an identical rerun."
+        },
+        "source_file": {
+          "type": "string",
+          "description": "Primary project-relative source file; additional sources are in lineage."
+        },
+        "source_sha256": {
+          "type": "string",
+          "description": "SHA-256 of exact original primary source bytes."
+        },
+        "source_session_id": {
+          "type": "string",
+          "description": "Original session ID, or explicitly synthetic historical file container ID."
+        },
+        "source_run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Original run ID; null for session-only records."
+        },
+        "source_ref": {
+          "type": "string",
+          "description": "Primary reference: csv physical line, JSONL physical line, or document."
+        },
+        "config_hash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "SHA-256 of radio tuple [SF,BW kHz,CR denominator,power dBm]; null when unknown/multiple."
+        },
+        "pipeline_config_hash": {
+          "type": "string",
+          "description": "SHA-256 of canonical pipeline policy JSON."
+        },
+        "evidence_domain": {
+          "type": "string",
+          "description": "HISTORICAL, SIMULATED or LIVE_EXPLORATORY; domains are never pooled in reports."
+        },
+        "lineage": {
+          "type": "array",
+          "description": "Objects with source_file, source_sha256, source_ref, session_id, run_id, packet_id. Exact original references."
+        },
+        "config_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Legacy configuration index 1..72, not an RL action."
+        },
+        "sf": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Spreading factor."
+        },
+        "bandwidth_khz": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Bandwidth in kHz."
+        },
+        "coding_rate_denominator": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Denominator of coding rate 4/N."
+        },
+        "tx_power_dbm": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Configured transmit power dBm; not a measured power."
+        },
+        "window_id": {
+          "type": "string",
+          "description": "Same stable identifier as record_id."
+        },
+        "segment_id": {
+          "type": "string",
+          "description": "One safe-continuity segment only."
+        },
+        "target_attempts": {
+          "type": "integer",
+          "description": "Requested window size 5, 10 or 20."
+        },
+        "attempt_ids": {
+          "type": "array",
+          "description": "Ordered clean evidence record IDs; every admitted row appears once per size."
+        },
+        "start_attempt": {
+          "type": "integer",
+          "description": "First packet ID in this window."
+        },
+        "end_attempt": {
+          "type": "integer",
+          "description": "Last packet ID in this window."
+        },
+        "floor": {
+          "type": "string",
+          "description": "One recorded floor label."
+        },
+        "place": {
+          "type": "string",
+          "description": "One recorded place label."
+        },
+        "attempts": {
+          "type": "integer",
+          "description": "Received plus recorded missed attempts; unknowns excluded."
+        },
+        "received": {
+          "type": "integer",
+          "description": "DIRECT_RECEIVED count."
+        },
+        "inferred_lost": {
+          "type": "integer",
+          "description": "Sequence, timing or legacy unverified loss count."
+        },
+        "explicit_missed": {
+          "type": "integer",
+          "description": "Simulator-supported explicit missed attempts."
+        },
+        "unknown_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Null when denominator completeness is unknown; never treated as zero losses."
+        },
+        "unknown_interval_count": {
+          "type": "integer",
+          "description": "Unknown markers attached at segment edges; interval cardinality remains unknown."
+        },
+        "pdr_observed": {
+          "type": "number",
+          "description": "received / attempts; descriptive recorded-evidence ratio, not certified physical PDR."
+        },
+        "mean_rssi": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Mean of direct-reception RSSI only, dBm."
+        },
+        "median_rssi": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Median received RSSI, dBm."
+        },
+        "min_rssi": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Minimum received RSSI, dBm."
+        },
+        "mean_snr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Mean received SNR, dB."
+        },
+        "median_snr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Median received SNR, dB."
+        },
+        "min_snr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Minimum received SNR, dB."
+        },
+        "maximum_consecutive_loss": {
+          "type": "integer",
+          "description": "Longest run of admitted missed attempts within this window."
+        },
+        "no_reception": {
+          "type": "boolean",
+          "description": "Zero receptions among positive admitted attempt count; never a silent unknown interval."
+        },
+        "complete": {
+          "type": "boolean",
+          "description": "Exactly target_attempts recorded attempts; does not certify a physical denominator."
+        },
+        "partial_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Reason fewer than target attempts; null for complete windows."
+        },
+        "evidence_quality": {
+          "type": "string",
+          "description": "Conditional evidence category; leading legacy/timing assumptions distinguished."
+        },
+        "evidence_counts": {
+          "type": "object",
+          "description": "Count by evidence type, including explicit simulator support."
+        },
+        "censored": {
+          "type": "boolean",
+          "description": "True because physical attempt denominator is not certified."
+        },
+        "usable_for_learning": {
+          "type": "boolean",
+          "description": "False pending future admission protocol."
+        },
+        "usable_for_evaluation": {
+          "type": "boolean",
+          "description": "False in Phase 2."
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/attempt_evidence"
+    },
+    {
+      "$ref": "#/$defs/transport_event"
+    },
+    {
+      "$ref": "#/$defs/session"
+    },
+    {
+      "$ref": "#/$defs/run"
+    },
+    {
+      "$ref": "#/$defs/boundary"
+    },
+    {
+      "$ref": "#/$defs/run_quality"
+    },
+    {
+      "$ref": "#/$defs/split_metadata"
+    },
+    {
+      "$ref": "#/$defs/decision_window"
+    }
+  ]
+}

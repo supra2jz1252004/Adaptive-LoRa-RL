@@ -1,0 +1,26 @@
+{
+  "phase": "PHASE_5_ONLY_STOP_FOR_REVIEW",
+  "provenance": "SIMULATED",
+  "notice": "NOT PHYSICAL MEASUREMENT",
+  "active_build": "f0435d7a6d09ccdf32268391",
+  "retained_build": "0dafb2f1b6390b60c13ec610",
+  "reason": "Final revision adds an explicit NOT APPLIED annotation for terminal demo recommendations and a regression test. Benchmark numeric outcomes and predeclared settings unchanged.",
+  "benchmark_tables_identical": {
+    "controller_by_regime.csv": true,
+    "controller_by_scenario.csv": true,
+    "controller_summary.csv": true,
+    "fixed_selection.csv": true,
+    "fixed_selection_training_sessions.csv": true,
+    "paired_differences.csv": true,
+    "paired_summary.csv": true,
+    "recovery_events.csv": true,
+    "sensitivity_windows.csv": true,
+    "session_summary.csv": true,
+    "switch_events.csv": true,
+    "window_results.csv": true
+  },
+  "manifests": {
+    "0dafb2f1b6390b60c13ec610": "3fb034268e4c3765551cc8c48658e6d0a5a16b1b4151ffa58847cf355bb75ac1",
+    "f0435d7a6d09ccdf32268391": "370251995474a7b2ab4306b87d2456703d1771a4815bbda1ac72f108764173f4"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "analysis_version": "0.7.0",
+  "protocol_version": "7.0",
+  "phase": "PHASE7_ONLY",
+  "analysis_kind": "RETROSPECTIVE_FROZEN_EVIDENCE_SYNTHESIS",
+  "prior_test_results_known": true,
+  "controllers": [
+    "FIXED_ID_1",
+    "FIXED_ID_27",
+    "FIXED_ID_63",
+    "BEST_FIXED_TRAIN_SELECTED_66",
+    "RULE_HYSTERESIS_V1",
+    "PRIMARY_Q",
+    "PRIMARY_DCTS",
+    "DCUCB"
+  ],
+  "primary_window": 10,
+  "test_seeds": [
+    3000,
+    3001,
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009,
+    3010,
+    3011
+  ],
+  "attempts_per_session": 360,
+  "target": 0.9,
+  "payload_bytes": 32,
+  "cost_normalizer_ms": 2269.184,
+  "reward_version": "4.0",
+  "simulator_version": "4.0",
+  "catalog_version": "legacy72-v1",
+  "input_builds": {
+    "Phase3": "95d8560778d151706a53d106",
+    "Phase4": "908ddd4dc0c315fa6734c059",
+    "Phase5": "f0435d7a6d09ccdf32268391",
+    "Phase6": "b893b9679aa9eba3a6e79438",
+    "Phase6B": "42822a2041c95a6bd4af725c"
+  },
+  "q_model_id": "369939d72126e22db5615161",
+  "dcts_model_id": "3d558b4c16318a64d97e4276",
+  "ucb_model_id": "0eeea072b0dd0443bb065787",
+  "q_selection_id": "362f6fa061a6043b66d2377a",
+  "bandit_selection_id": "45fb131886418df66e1bc5f7",
+  "uncertainty": {
+    "unit": "INDEPENDENT_SIMULATED_TEST_SESSION",
+    "method": "DESCRIPTIVE_PAIRED_MEAN_MEDIAN_SAMPLE_SD_MIN_MAX",
+    "pairs": "ALL_28_UNORDERED_PRIMARY_PAIRS_WITH_DECLARED_LEFT_MINUS_RIGHT_ORDER",
+    "bootstrap": false,
+    "seed": null
+  },
+  "pareto": {
+    "tolerance": 1e-12,
+    "rule": "All objectives no worse within tolerance; at least one strictly better beyond tolerance. Exact ties do not dominate.",
+    "metric_sets": {
+      "PDR_AIRTIME": {
+        "pdr": "max",
+        "mean_airtime_ms": "min"
+      },
+      "TARGET_AIRTIME": {
+        "target_fraction": "max",
+        "mean_airtime_ms": "min"
+      },
+      "PDR_SWITCHING": {
+        "pdr": "max",
+        "switches_per_session": "min"
+      },
+      "ZERO_RX_AIRTIME": {
+        "zero_rx_windows": "min",
+        "mean_airtime_ms": "min"
+      },
+      "POST_OUTAGE_RECOVERY_AIRTIME": {
+        "post_outage_recovered_fraction": "max",
+        "post_outage_recovery_windows_conditional_mean": "min",
+        "mean_airtime_ms": "min"
+      },
+      "RELIABILITY_AIRTIME_SWITCHING": {
+        "target_fraction": "max",
+        "pdr": "max",
+        "zero_rx_windows": "min",
+        "mean_airtime_ms": "min",
+        "switches_per_session": "min"
+      }
+    }
+  },
+  "regime_analysis": {
+    "regimes": [
+      "STRONG",
+      "MODERATE",
+      "WEAK",
+      "VERY_WEAK",
+      "OUTAGE",
+      "RECOVERY"
+    ],
+    "aggregation": "POOLED_RX_OVER_ATTEMPTS; POOLED_TARGET_OVER_WINDOWS",
+    "non_outage": "SEPARATE_DIAGNOSTIC_ONLY",
+    "outage_kept_in_primary": true
+  },
+  "sensitivities": {
+    "q_gamma": [
+      0.0,
+      0.5,
+      0.9
+    ],
+    "dcts_lambda": [
+      0.98,
+      1.0,
+      0.95
+    ],
+    "windows": [
+      5,
+      10,
+      20
+    ],
+    "representatives": "USE_ORIGINAL_VALIDATION_SELECTED_MODELS_ONLY",
+    "missing_ucb_5_20": "NOT_AVAILABLE_DO_NOT_INVENT",
+    "primary_unchanged": true
+  },
+  "switching_penalty_ms": [
+    0,
+    50,
+    200,
+    1000
+  ],
+  "switching_sensitivity": "HYPOTHETICAL_POSTPROCESS_ONLY: total applied switches * penalty / attempted packets; original ToA and reward unchanged",
+  "reliability_qualification": {
+    "require_independent_future_physical_test": true,
+    "require_valid_attempt_boot_session_accounting": true,
+    "require_measured_phy_cost_and_recovery": true,
+    "confidence_bound_established": false
+  },
+  "training": false,
+  "new_simulations": false,
+  "hardware_access": false,
+  "historical_counterfactual_scoring": false,
+  "live_shadow_implemented": false,
+  "autonomous_control": false,
+  "phase8_started": false
+}

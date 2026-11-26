@@ -1,0 +1,9 @@
+{
+  "candidate_version": "0.8.0-ldro.1",
+  "status": "OFFLINE_CANDIDATE_NOT_PHYSICALLY_VALIDATED",
+  "changes": "Only setLdoFlag arithmetic and local package identity. No global install.",
+  "original_sha256": "476fe50d9ed45921def07a2c9268692bd42e272f9522b966a2d70114c10566de",
+  "candidate_sha256": "0a8fe72146a361e14d79989c28bb803d31d180e1f63a9f290da7958259c0d7f7",
+  "original_source": "Firmware/Stable_Backup/Installed_Libraries/LoRa/src/LoRa.cpp",
+  "rollback": "Select original archived library explicitly for a later approved build; no global file was modified."
+}

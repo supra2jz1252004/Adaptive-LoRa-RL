@@ -1,0 +1,8 @@
+{
+  "source_manifest_sha256": "4dbc58d5e227102452278de26eaf52a0f25e08d5b924410edc6cafbbe968e00a",
+  "files": {
+    "observed_serial.txt": "2d825289b3e3f97c00eb3c8764a1dcd41ac35565a9253586ed083eb553433dd6",
+    "OBSERVATION_REPORT.md": "393ac602ca9463ffb4dcac4017709933b76c254594cc21606b58a5eb8d04aac8"
+  },
+  "method": "Offline extraction only; no hardware access; original capture files unchanged."
+}

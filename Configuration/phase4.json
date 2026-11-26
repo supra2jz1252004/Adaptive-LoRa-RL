@@ -1,0 +1,18 @@
+{
+  "software_version": "0.4.0",
+  "default_window_size": 10,
+  "window_sizes": [5, 10, 20],
+  "seed": 42,
+  "simulation_demo_action_tape": [1, 3, 37],
+  "action_set": "full72",
+  "reward": {
+    "target": 0.9,
+    "shortfall_multiplier": 4.0,
+    "payload_bytes": 32,
+    "airtime_weight": 1.0,
+    "energy_weight": 0.0,
+    "switching_weight": 0.0
+  },
+  "intent": "OFFLINE_ENVIRONMENT_DEMONSTRATION_NO_POLICY_BENCHMARK_NO_FITTING",
+  "hardware_access": false
+}

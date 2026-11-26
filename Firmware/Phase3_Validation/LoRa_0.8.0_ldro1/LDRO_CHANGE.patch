@@ -1,0 +1,19 @@
+--- original/LoRa.cpp
++++ candidate/LoRa.cpp
+@@ -547,11 +547,11 @@
+ 
+ void LoRaClass::setLdoFlag()
+ {
+-  // Section 4.1.1.5
+-  long symbolDuration = 1000 / ( getSignalBandwidth() / (1L << getSpreadingFactor()) ) ;
+-
+-  // Section 4.1.1.6
+-  boolean ldoOn = symbolDuration > 16;
++  // Phase 3 candidate: exact comparison to Semtech's Tsym > 16 ms rule.
++  // Offline verified only; both boards still require register readback.
++  const long bandwidth = getSignalBandwidth();
++  const uint64_t symbolNumerator = 1000ULL * (1ULL << getSpreadingFactor());
++  boolean ldoOn = (bandwidth > 0) && (symbolNumerator > 16ULL * (uint64_t)bandwidth);
+ 
+   uint8_t config3 = readRegister(REG_MODEM_CONFIG_3);
+   bitWrite(config3, 3, ldoOn);

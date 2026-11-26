@@ -1,0 +1,145 @@
+{
+  "configuration_version": "6.0",
+  "action_mask_name": "PHASE6_Q_BENCHMARK24",
+  "action_ids": [
+    1,
+    2,
+    3,
+    9,
+    13,
+    14,
+    15,
+    18,
+    25,
+    26,
+    27,
+    33,
+    37,
+    38,
+    39,
+    42,
+    49,
+    50,
+    51,
+    61,
+    62,
+    63,
+    66,
+    69
+  ],
+  "state_definition": {
+    "pdr_bins": [
+      "[0,0.5)",
+      "[0.5,0.9)",
+      "[0.9,1)",
+      "{1}"
+    ],
+    "burst_bins": [
+      "0",
+      "1..2",
+      ">=3"
+    ],
+    "source": "Documentation/Learning_Algorithm.md:30",
+    "status": "EXISTING_EXACT_PROPOSAL_FROZEN_FOR_PHASE6_SIMULATION",
+    "loss_measure": "TRAILING_LOSS_BURST_CARRIED_ACROSS_WINDOWS",
+    "states": 288,
+    "q_entries": 6912
+  },
+  "initial_action": 1,
+  "bootstrap_windows": 1,
+  "alpha": 0.1,
+  "primary_gamma": 0.5,
+  "gamma_ablations": [
+    0.0,
+    0.9
+  ],
+  "learner_seeds": [
+    6100,
+    6101,
+    6102,
+    6103,
+    6104
+  ],
+  "epochs": 100,
+  "checkpoint_every": 10,
+  "epsilon": {
+    "start": 0.2,
+    "end": 0.03,
+    "decay": "LINEAR_OVER_ALL_TRAIN_DECISIONS_INCLUDING_ENDPOINTS",
+    "evaluation": 0.0
+  },
+  "primary_window": 10,
+  "sensitivity_windows": [
+    5,
+    20
+  ],
+  "sensitivity_gamma": 0.5,
+  "selection_order": [
+    "target_fraction_desc",
+    "pdr_desc",
+    "zero_rx_fraction_asc",
+    "airtime_asc",
+    "mean_reward_desc",
+    "epoch_asc",
+    "learner_seed_asc"
+  ],
+  "epoch_order_rng": "random.Random(learner_seed + 100000); shuffle fresh chronological session list each epoch",
+  "train_tie_break": "seeded uniform choice among exact equal-Q allowed actions",
+  "evaluation_tie_break": "highest Q; lower Phase3 modeled normalized cost; lower canonical ID",
+  "q_initialization": 0.0,
+  "phase5_build_id": "f0435d7a6d09ccdf32268391",
+  "train_seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011
+  ],
+  "validation_seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005
+  ],
+  "test_seeds": [
+    3000,
+    3001,
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009,
+    3010,
+    3011
+  ],
+  "reward": {
+    "target": 0.9,
+    "shortfall_multiplier": 4.0,
+    "payload_bytes": 32,
+    "airtime_weight": 1.0,
+    "energy_weight": 0.0,
+    "switching_weight": 0.0
+  },
+  "state_action_safety_policy": false,
+  "hardware_access": false,
+  "contextual_bandit": false,
+  "physical_action_mask_final": false,
+  "output_labels": [
+    "SIMULATED",
+    "NOT PHYSICAL MEASUREMENT",
+    "SIMULATION-TRAINED",
+    "NOT PRODUCTION APPROVED"
+  ]
+}

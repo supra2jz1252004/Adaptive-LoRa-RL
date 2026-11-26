@@ -1,0 +1,793 @@
+{
+  "status": "COPIED_AND_HASH_VERIFIED",
+  "completed_utc": "2026-09-13T04:13:12.8049132Z",
+  "desktop_resolution": "[Environment]::GetFolderPath('Desktop'), independently confirmed by HKCU Explorer User Shell Folders/Desktop during authorized Windows execution",
+  "registry_desktop": "C:\\Users\\Supratim Das\\OneDrive\\Desktop",
+  "sandbox_path_discrepancy": "The initial sandbox process returned C:\\Users\\Supratim Das\\Desktop. Authorized Windows execution and the Windows registry both resolve C:\\Users\\Supratim Das\\OneDrive\\Desktop. The delivered project and final documentation use the latter.",
+  "source_package": "C:\\Users\\Supratim Das\\Documents\\Codex\\2026-09-12\\files-mentioned-by-the-user-dataset\\outputs\\Adaptive-LoRa-Project",
+  "desktop_path": "C:\\Users\\Supratim Das\\OneDrive\\Desktop\\Adaptive-LoRa-Project",
+  "copied_content_files": 155,
+  "copied_content_bytes": null,
+  "verification": "Every content file matched SHA-256 between the review package and the task-created Desktop directory. The identical receipt is excluded from its own content manifest.",
+  "package_integrity_status": "PASS",
+  "package_integrity_checks": 21,
+  "original_files_modified_by_delivery": false,
+  "device_io_performed": false,
+  "content_manifest": [
+    {
+      "relative_path": ".gitignore",
+      "bytes": 482,
+      "sha256": "83e4926416524ee1f1e9b3a7a2574ab292e95417952a017709e1d0aa3c907813"
+    },
+    {
+      "relative_path": "CHATGPT_HANDOFF.md",
+      "bytes": 10687,
+      "sha256": "50e3bb7ff9cd9207bcb18e5ae2aa7b2cfbbac4d332910b363fc1d09deb35b6da"
+    },
+    {
+      "relative_path": "Open_Project_Folder.bat",
+      "bytes": 29,
+      "sha256": "f2f35c9a22e4f9458a8f16894f92fb0f5eb8dfed310ec9fc2f830f9eeaeab533"
+    },
+    {
+      "relative_path": "PHASE_0_REPORT.md",
+      "bytes": 23188,
+      "sha256": "d379b6ff9be8f01ae95d7915d1d87555d8d67be2d81fd4ed8bbf880fc5b65b14"
+    },
+    {
+      "relative_path": "PROJECT_MANUAL.md",
+      "bytes": 35517,
+      "sha256": "49dbd4bf1447ba81bc9b8e5e9bbe7d81b27692f185af374d367a268da5ef5eb6"
+    },
+    {
+      "relative_path": "PROJECT_STATUS.md",
+      "bytes": 2634,
+      "sha256": "339485e3994bb62886d43c3e54b6952e7eb90c2e310f19abda98168cf2543d63"
+    },
+    {
+      "relative_path": "README.md",
+      "bytes": 2102,
+      "sha256": "2554354da50f1de6c9fb331061c6ab98a169867b68ab96dcba82e24590cc8b1b"
+    },
+    {
+      "relative_path": "requirements.txt",
+      "bytes": 266,
+      "sha256": "ede5ce2a0e9e2ccc0012e0b24925d196b17d5c8b735f2139f51a496331b8219e"
+    },
+    {
+      "relative_path": "Run_Tests.bat",
+      "bytes": 205,
+      "sha256": "88a878083add8ec0b28b11f7ebe0025b360df189fe0f2693cff48500a0f7bf05"
+    },
+    {
+      "relative_path": "Start_Project.bat",
+      "bytes": 140,
+      "sha256": "cecea10a5397d0eb6b4633b3ecc975631e747a67828ba0e8c41b2a8ca85e9403"
+    },
+    {
+      "relative_path": "Application/README.md",
+      "bytes": 420,
+      "sha256": "edaebabf25a8f53a6f221f6771226e34369a10dce2a78341655abd269ec3a27f"
+    },
+    {
+      "relative_path": "Configuration/README.md",
+      "bytes": 436,
+      "sha256": "bab3119b40df242a4611307a969ff4adcf4f7fee26604b5b4b31608d7afbfc6d"
+    },
+    {
+      "relative_path": "Data/Derived/configuration_catalog.csv",
+      "bytes": 15734,
+      "sha256": "b4859000cdd23ed13955fa484ed8aad47364636c66b5c5ff26e1b5e70ac5205f"
+    },
+    {
+      "relative_path": "Data/Derived/configuration_summary.csv",
+      "bytes": 394,
+      "sha256": "359696e4f178464445e4d3afcd3e79eda5fa14c6c4a1394e06575a91a4c41e48"
+    },
+    {
+      "relative_path": "Data/Derived/dataset_summary.json",
+      "bytes": 3322,
+      "sha256": "6e8d702ff46ea83fbe1dcb54339b54570ff606ea5a849f8df5aa33e065479efd"
+    },
+    {
+      "relative_path": "Data/Derived/row_issues.csv",
+      "bytes": 26,
+      "sha256": "12fdfd0078f37fbcdf335f530c132ed81ac1021b0916f2f0aaba1b39ce91d417"
+    },
+    {
+      "relative_path": "Data/Derived/run_quality.csv",
+      "bytes": 24156,
+      "sha256": "5fbfc585350d520c04d5d950bd1d9a920fe39058e208db4be30389002889df8e"
+    },
+    {
+      "relative_path": "Data/Derived/window_audit.csv",
+      "bytes": 62062,
+      "sha256": "34216eb5ce03fdbef4528b1253711620abb6a9bb42e9e7f2c9a77710d346e80d"
+    },
+    {
+      "relative_path": "Data/Quarantine/quarantine_review_rows.csv",
+      "bytes": 4033,
+      "sha256": "752b9314cfc1195bc90e55669692c56169278fdcb6a790eac48d677313465517"
+    },
+    {
+      "relative_path": "Data/Quarantine/README.md",
+      "bytes": 414,
+      "sha256": "8a50b517648d4310be98439f44be0e8c530ec6a65aa4150ad4b2fd2bad6a2beb"
+    },
+    {
+      "relative_path": "Data/Raw/indoor_dataset.csv",
+      "bytes": 133916,
+      "sha256": "414699cf70f1c7cdad62ce29a42cc427ee7c3dc077dc108786efafc698590718"
+    },
+    {
+      "relative_path": "Data/Raw/README.md",
+      "bytes": 374,
+      "sha256": "5b06d994b982ae3c0190c6775e8e6b2da6fbe932de1b1f36ee07b2cca7eaceb7"
+    },
+    {
+      "relative_path": "Documentation/Change_Log.md",
+      "bytes": 3281,
+      "sha256": "135649e99011ca23b1931cbf4f6631c231d06520b78977be8b05491c11f712f6"
+    },
+    {
+      "relative_path": "Documentation/Dataset_Manual.md",
+      "bytes": 10747,
+      "sha256": "e769382670a6f94708e992fff0e171f012897e6fd137217f694e546bc42ce2ed"
+    },
+    {
+      "relative_path": "Documentation/Demo_Manual.md",
+      "bytes": 2164,
+      "sha256": "fb925942731b81343d59ba3a8b65c1d755e0660f67b80e40c666aa66334bdf08"
+    },
+    {
+      "relative_path": "Documentation/Experiment_Protocol.md",
+      "bytes": 5358,
+      "sha256": "2700eff3c2bc3f27c3ef9ac5eb47b5416ee9bbcce967e6665b9cecfd1a916bfe"
+    },
+    {
+      "relative_path": "Documentation/External_Data_Compatibility.md",
+      "bytes": 8641,
+      "sha256": "98c57a9b0729bafc89158c5ba0f340bedafe026aa01b056eb9c32885a7e196b6"
+    },
+    {
+      "relative_path": "Documentation/File_Inventory.md",
+      "bytes": 3625,
+      "sha256": "d410eebb3f7a1029e901e5960068bcd12a987af230efe1b4922515bf065bb025"
+    },
+    {
+      "relative_path": "Documentation/Firmware_Protocol.md",
+      "bytes": 9174,
+      "sha256": "26c2af874fbf6c4c6db00c6a4e09184768cdec4d5cc235799038dace318db030"
+    },
+    {
+      "relative_path": "Documentation/Hardware_Setup.md",
+      "bytes": 3884,
+      "sha256": "91cbb02518edb02a194a4722e9765484a49e06c03ae0363edddb68ca2a789786"
+    },
+    {
+      "relative_path": "Documentation/installed_library_inventory.json",
+      "bytes": 1558,
+      "sha256": "599e2197a95170fffe06b130bf1513b037ec4946d4fd304820978548c87269e4"
+    },
+    {
+      "relative_path": "Documentation/Learning_Algorithm.md",
+      "bytes": 8256,
+      "sha256": "ac864514aa0ed138bf23c92425a1ee40bb0ea4d711da1b80b693157b0f1e7c8e"
+    },
+    {
+      "relative_path": "Documentation/Original_Project_Request.txt",
+      "bytes": 77253,
+      "sha256": "55f7f1b619fd4e781f435fb5d1a13be6856e70ffa7a2b566910b61ac4a610e7c"
+    },
+    {
+      "relative_path": "Documentation/Recovery_Design.md",
+      "bytes": 7111,
+      "sha256": "635c2c1cc3b84c3b06725d40344d089543d4066d696cb8c7b191530ce0f92778"
+    },
+    {
+      "relative_path": "Documentation/Research_Notes.md",
+      "bytes": 4194,
+      "sha256": "5765b25bbdce6c51788a274a4c6ebb3b2ebef4365f81fe6028e79d11b348af34"
+    },
+    {
+      "relative_path": "Documentation/Reward_Design.md",
+      "bytes": 4848,
+      "sha256": "d30d7521a866bda92989179c77c087ad670899cdd6b5005fa45fdbaa5f590d76"
+    },
+    {
+      "relative_path": "Documentation/source_inventory.csv",
+      "bytes": 3023,
+      "sha256": "8b05b35b11495fcb7d7623879ab233743aebf4072f1ef1dde5a7758a13973585"
+    },
+    {
+      "relative_path": "Documentation/source_inventory.json",
+      "bytes": 4442,
+      "sha256": "9f2cefa7229f0986becfc28481c4a3107e45bcc9d96709a929b574e83b706c55"
+    },
+    {
+      "relative_path": "Documentation/System_Architecture.md",
+      "bytes": 5739,
+      "sha256": "a584b33ea614e5593bca8b87ebcdb9c7378ed8a79ce73575a8b6a6f3a1dce4e0"
+    },
+    {
+      "relative_path": "Documentation/Testing_Manual.md",
+      "bytes": 4126,
+      "sha256": "ad9e4aac42ad777bc6b86edab59ee79eb553aa13c6a452e0ab187dc9fd869eb3"
+    },
+    {
+      "relative_path": "Documentation/Troubleshooting.md",
+      "bytes": 2795,
+      "sha256": "041bd4ff5bc95188de9c17d22f19484c9bacad9c52177ce08d80458a971e212c"
+    },
+    {
+      "relative_path": "Firmware/Receiver/Receiver_WirelessConfig/Receiver_WirelessConfig.ino",
+      "bytes": 12189,
+      "sha256": "1f5942edf2b69e4ea98f5dcec8059ee83964509ec93e12a50f97fe73d5561a30"
+    },
+    {
+      "relative_path": "Firmware/Stable_Backup/Installed_Libraries/LoRa/library.properties",
+      "bytes": 374,
+      "sha256": "5781a3ff56f4f61854c9a04ad9083090c32dc59382a1e836efd31c2e7b4bbdb9"
+    },
+    {
+      "relative_path": "Firmware/Stable_Backup/Installed_Libraries/LoRa/LICENSE",
+      "bytes": 1071,
+      "sha256": "51381763b5b9f973217c4c7743bb734344d8d6a484c2e1932e1975c50d532ee7"
+    },
+    {
+      "relative_path": "Firmware/Stable_Backup/Installed_Libraries/LoRa/src/LoRa.cpp",
+      "bytes": 16565,
+      "sha256": "476fe50d9ed45921def07a2c9268692bd42e272f9522b966a2d70114c10566de"
+    },
+    {
+      "relative_path": "Firmware/Stable_Backup/Installed_Libraries/LoRa/src/LoRa.h",
+      "bytes": 3161,
+      "sha256": "7ffa96b411079672ab2609f4bd3d9ce6fb7c8c283d2d490c019c739fa1b40cd9"
+    },
+    {
+      "relative_path": "Firmware/Stable_Backup/Installed_Libraries/TinyGPSPlus/library.properties",
+      "bytes": 539,
+      "sha256": "ac4ab1359a882f23a67be0a38a906c1ade13cac19c7018a9135ee1dbe63a00da"
+    },
+    {
+      "relative_path": "Firmware/Stable_Backup/LoRa with RL/ESP32_BT_Test/ESP32_BT_Test.ino",
+      "bytes": 482,
+      "sha256": "32449b596d882c9cc952cb73786498a3c5173d0073f200e6fc94020b44eab12b"
+    },
+    {
+      "relative_path": "Firmware/Stable_Backup/LoRa with RL/ESP32_Test/ESP32_Test.ino",
+      "bytes": 133,
+      "sha256": "34a2cd36693ae49f6b1bfb67ae08115b4531d21ab87fd8905c7d729e91cd6526"
+    },
+    {
+      "relative_path": "Firmware/Stable_Backup/LoRa with RL/ESP32_WiFi_Test/ESP32_WiFi_Test.ino",
+      "bytes": 474,
+      "sha256": "a66617959c63aadc0847c68f206290414efe3e22b101291c9384e68674c742a4"
+    },
+    {
+      "relative_path": "Firmware/Stable_Backup/LoRa with RL/NEO6M_Test/NEO6M_Test.ino",
+      "bytes": 2863,
+      "sha256": "53a5223f08ef655a55225012d9deef7b45241341c62b3980691d3fb4373e467e"
+    },
+    {
+      "relative_path": "Firmware/Stable_Backup/LoRa with RL/Receiver/Receiver.ino",
+      "bytes": 5615,
+      "sha256": "17d4a23730c0f795ee698a79d6571be05e5072afcfa08445354e78e142b0dc3d"
+    },
+    {
+      "relative_path": "Firmware/Stable_Backup/LoRa with RL/Receiver_WirelessConfig/Receiver_WirelessConfig.ino",
+      "bytes": 12189,
+      "sha256": "1f5942edf2b69e4ea98f5dcec8059ee83964509ec93e12a50f97fe73d5561a30"
+    },
+    {
+      "relative_path": "Firmware/Stable_Backup/LoRa with RL/SX1278_Test/SX1278_Test.ino",
+      "bytes": 1043,
+      "sha256": "1f3901355bd477b69bc8621d74edc93ff4ade2385ddcf390d89a21d728bc7459"
+    },
+    {
+      "relative_path": "Firmware/Stable_Backup/LoRa with RL/Transmitter/Transmitter.ino",
+      "bytes": 6196,
+      "sha256": "a80bf1982261af6ec7301c819a10c945260bcea07038f1575f34e709d2ac6131"
+    },
+    {
+      "relative_path": "Firmware/Stable_Backup/LoRa with RL/Transmitter_WirelessConfig/Transmitter_WirelessConfig.ino",
+      "bytes": 9233,
+      "sha256": "46b0a945e3d3209ca20c80c5be0e73f2f9d00557d8ec4e3a4d62ec6c41266ab9"
+    },
+    {
+      "relative_path": "Firmware/Stable_Backup/LoRa_Dataset/dataset_recorder.py",
+      "bytes": 43163,
+      "sha256": "408ca9b0e44f9f0e84a1c99e1e6c73e06fe3bab377f2db36edb703d488864146"
+    },
+    {
+      "relative_path": "Firmware/Stable_Backup/LoRa_Dataset/test_receiver.py",
+      "bytes": 285,
+      "sha256": "8693307b258fc6521dc41345a45a795da99dd502bdc2b6950f015ac6657f1a81"
+    },
+    {
+      "relative_path": "Firmware/Transmitter/Transmitter_WirelessConfig/Transmitter_WirelessConfig.ino",
+      "bytes": 9233,
+      "sha256": "46b0a945e3d3209ca20c80c5be0e73f2f9d00557d8ec4e3a4d62ec6c41266ab9"
+    },
+    {
+      "relative_path": "Research_References/download_manifest.json",
+      "bytes": 70989,
+      "sha256": "2eff1920358d45ce2f77eeb09d8f1c44ea903f650d8b0b8e662c9fccc38e1c02"
+    },
+    {
+      "relative_path": "Research_References/DOWNLOAD_REQUIRED.md",
+      "bytes": 2845,
+      "sha256": "3045765fbec0a595f8baa0b66faa1fc4dfe5a0f3ad1e1f2b53efe958274cf827"
+    },
+    {
+      "relative_path": "Research_References/SOURCE_MANIFEST.md",
+      "bytes": 34613,
+      "sha256": "b232afd6f3f6f0b38a85ad4c4b8258be27d8935bbb75c93d18bd7815235c1bad"
+    },
+    {
+      "relative_path": "Research_References/validated_inventory.json",
+      "bytes": 85061,
+      "sha256": "9a895a087ce03e242860917846bb46330b40ad9379e7c62735ae01eeeb4b6729"
+    },
+    {
+      "relative_path": "Research_References/Datasets/GPS_Signal_Quality/dataset.csv",
+      "bytes": 104611,
+      "sha256": "a0570a19657b337f6dca0c6ad774e77236462756a8ab6def106186bb0dd8912f"
+    },
+    {
+      "relative_path": "Research_References/Datasets/GPS_Signal_Quality/record.json",
+      "bytes": 5182,
+      "sha256": "81f840244b5de73218669971d5743815c9c1fd12a7852af0545ef3b631733256"
+    },
+    {
+      "relative_path": "Research_References/Datasets/LoED/Laksh_Bhatia_LoED_LoRaWAN_at_the_edge.pdf",
+      "bytes": 392978,
+      "sha256": "80fcca64ae4a8ddcd2f4190babe552a9e40d31fceb2ad5e16939856f2d4f4a40"
+    },
+    {
+      "relative_path": "Research_References/Datasets/LoED/LoED_LoRaWAN_at_edge_dataset-SAMPLE.zip",
+      "bytes": 11667218,
+      "sha256": "6b9d20ad3a513fde35b05f9f250da6da815068d13cdc78035fcce915b25fc046"
+    },
+    {
+      "relative_path": "Research_References/Datasets/LoED/LoED_parser.py",
+      "bytes": 5353,
+      "sha256": "dc0bd290df4e53b52f6a60c8fa9346afbea580965b0882fbfdc40baf41b1d4f1"
+    },
+    {
+      "relative_path": "Research_References/Datasets/LoED/README.md",
+      "bytes": 2901,
+      "sha256": "6ec508604578c40b16e5a9cfb842f44cf30135d178df00c989792c485467bf9d"
+    },
+    {
+      "relative_path": "Research_References/Datasets/LoED/record.json",
+      "bytes": 7996,
+      "sha256": "49fcd931f4be411704f2008e7a6b8f687fcfd99862af4acddba3d8a3e74049c6"
+    },
+    {
+      "relative_path": "Research_References/Datasets/LoRaIQ/dataset.csv",
+      "bytes": 28253049,
+      "sha256": "f261a911a96c6e79b23272a21091b97e51719ef1c1033116d900862afde65fd3"
+    },
+    {
+      "relative_path": "Research_References/Datasets/LoRaIQ/load_and_plot_samples.py",
+      "bytes": 2831,
+      "sha256": "7c97d9b07e67402738e28be4ac83653787a20f954962e50faba7c893b3f6fe88"
+    },
+    {
+      "relative_path": "Research_References/Datasets/LoRaIQ/record.json",
+      "bytes": 11279,
+      "sha256": "99b723e7bfd906b9ee922a5697958853b88ed882314f398fe377fa14a4eaa2c6"
+    },
+    {
+      "relative_path": "Research_References/Datasets/LoRaIQ/rrh_locations.md",
+      "bytes": 390,
+      "sha256": "62531352197223e47c4a1a5ed0e9b44eac74a01e472512febae97ab4bfd9621e"
+    },
+    {
+      "relative_path": "Research_References/Datasets/P2P_Field_Test/airtime_by_sf_bw_payload.csv",
+      "bytes": 2803,
+      "sha256": "f33c3d52b9c2e50f450b555d518279cd8b4a0949bfe26bf99c8e9fa315617fdb"
+    },
+    {
+      "relative_path": "Research_References/Datasets/P2P_Field_Test/experiment_constants.csv",
+      "bytes": 2010,
+      "sha256": "33c662f8e2e2ce92165fa3cd44ec248cb77badd77bf373a12c20898471386fbe"
+    },
+    {
+      "relative_path": "Research_References/Datasets/P2P_Field_Test/files.json",
+      "bytes": 4238,
+      "sha256": "8c40b69bc9ac2568fda7ba58c55986f08b1fc73a54f2b5ebd96fcda8e3d8f446"
+    },
+    {
+      "relative_path": "Research_References/Datasets/P2P_Field_Test/manifest.csv",
+      "bytes": 134967,
+      "sha256": "d1885c3225f6e18c192a4a395c7fddc40c21954f17f01019fd96d6e5b49fb7ed"
+    },
+    {
+      "relative_path": "Research_References/Datasets/P2P_Field_Test/measurements.csv",
+      "bytes": 17098129,
+      "sha256": "630741d2396d0770e86dbcd033567dd7ccf111528f0139e0ebe0879f4a9cf5d3"
+    },
+    {
+      "relative_path": "Research_References/Datasets/P2P_Field_Test/packet_loss_by_config.csv",
+      "bytes": 38315,
+      "sha256": "b06bdbcd761b60d3b986fbdc4e89a68e51aa24faa407d903089dca4d4c02bdf7"
+    },
+    {
+      "relative_path": "Research_References/Datasets/P2P_Field_Test/page_state.txt",
+      "bytes": 13846,
+      "sha256": "ccf764a5e23a5162b8b3e41f288358e68beb2804143c31e2d29e454b0f826eda"
+    },
+    {
+      "relative_path": "Research_References/Datasets/P2P_Field_Test/README.md",
+      "bytes": 3912,
+      "sha256": "cbff49e2138ed88784f4e0bad074cd86e46bb4b4fc050b5321ea53fa2c160988"
+    },
+    {
+      "relative_path": "Research_References/Datasets/P2P_Field_Test/record.html",
+      "bytes": 138356,
+      "sha256": "5c28561f07c9c5ef55e2cf57dd0e6e70d159196eab587bff771e184b1ed07b6e"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/README.md",
+      "bytes": 459,
+      "sha256": "52ee319707103d2865456e5f472a79ef9f561d76b02798c28dfa03db52f6bf0b"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/repository_tree.json",
+      "bytes": 12325,
+      "sha256": "d1367f26d9f3b480a767fe089b8301c2e16469a1dda5c3cb384a170b3e532695"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Car_Variance.txt",
+      "bytes": 11,
+      "sha256": "4a56cdf683facb20286c707bd485706d70a774171ddefcad2cf40733aee5dc53"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Dra-SF7-10m-14dBm-125kHz.txt",
+      "bytes": 2537,
+      "sha256": "0cf28064b2710412bd84ee0037b8970bb4eca12735eeacc6941980563eb7b4ef"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Dra-SF7-10m-1dBm-125kHz.txt",
+      "bytes": 2615,
+      "sha256": "3475cb0d38d8e92d89c9e82355ac3d7adea0b32ac62a8e0c50bbd06881d5b389"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Dra-SF7-10m-7dBm-125kHz.txt",
+      "bytes": 2690,
+      "sha256": "b1d359c078ed2cfb6eb5c79b32a15d0326bad89e98bf786815abc0a016c909a4"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Dra-SF7-343m-14dBm-125kHz.txt",
+      "bytes": 2711,
+      "sha256": "3cd4f9f16dfeca6b852641da979135ef444144894e3b73ccefc1a69a5dcf78b8"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Dra-SF7-343m-1dBm-125kHz.txt",
+      "bytes": 1847,
+      "sha256": "3cd9358e279b2ebcff1b0326518468ebcc73247ec5f74b72ace1dedeaf009785"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Dra-SF7-343m-5dBm-125kHz.txt",
+      "bytes": 1375,
+      "sha256": "0d980811e7877a9f4b3d97554d16151e75a41eb227e49e2903245a22486d3955"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Dra-SF7-343m-7dBm-125kHz.txt",
+      "bytes": 3474,
+      "sha256": "7614c1bec7431be644355cb3e85767a21bdbfb232f2c6b19a7611669634ff730"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Dra-SF7-343Move-14dBm-125kHz.txt",
+      "bytes": 2971,
+      "sha256": "e3e7c9966c577bfe50e2d60d40f5312eddf9c2159b66f147c00d3b4fb27b75f3"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Dra-SF7-343Move-5dBm-125kHz.txt",
+      "bytes": 3430,
+      "sha256": "e7e910f2d882f871854b9e673ec447678d2e68beb94ac1efa11978e888ca017d"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Dra-SF7-615m-14dBm-125kHz.txt",
+      "bytes": 4976,
+      "sha256": "58ab019e7e54a6c446f9c41451d3bf666a0e4e6d06016163ca743dd1c66a6613"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Dra-SF7-615m-1dBm-125kHz.txt",
+      "bytes": 1498,
+      "sha256": "966ec75d71cabcc399519dcb8bced5c5ce68d2626210dd0ff8b8793ec37a78c5"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Dra-SF7-615m-5dBm-125kHz.txt",
+      "bytes": 1648,
+      "sha256": "7d1d855f49c2f05144f1548f8eec0a27633dfa3cf5e388591da4153d06115659"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Dra-SF7-615m-7dBm-125kHz.txt",
+      "bytes": 2858,
+      "sha256": "e8e02b6f0463e0e3fdbd09512c360777527977a4f89fdb1651a18e7a3990c788"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Dra-SF7-Move-14dBm-125kHz.txt",
+      "bytes": 16540,
+      "sha256": "df1ed03f07ac29a5a39f58fe183cb2211bc3c2ed9821326c0b965d848ec0c14e"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Libelium-SF12-10m-14dBm-125kHz.txt",
+      "bytes": 2492,
+      "sha256": "245a33c9926bf328b254659ea89f3a7a22849a6602b52d3a6a1804866f3b18c1"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Libelium-SF12-10m-1dBm-125kHz.txt",
+      "bytes": 2345,
+      "sha256": "f9d5dd5ed6f5ead00800980579e56959bdfbab6888cf8ff702e8882386a80332"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Libelium-SF12-10m-7dBm-125kHz.txt",
+      "bytes": 2350,
+      "sha256": "cc84160d4e794373817ee7b7f13d3b186e992fa43b6ee60055b4dc86e1acea47"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Libelium-SF12-343m-14dBm-125kHz.txt",
+      "bytes": 2625,
+      "sha256": "6a6e3f2a226cb3012fddbf48f0287094b8707c47c25ca00f449892d0f08a2ebc"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Libelium-SF12-343m-1dBm-125kHz.txt",
+      "bytes": 2457,
+      "sha256": "5f0cd2bbd7dcba276ebe941016e4a1ba68eaea049a98d42a0f88029c5f496de6"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Libelium-SF12-343m-7dBm-125kHz.txt",
+      "bytes": 2473,
+      "sha256": "4d003c25c644d51228a23848b3d5235a7f53a4da1ba3fb0763e13e6ca38d6789"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Libelium-SF12-343Move-14dBm-125kHz.txt",
+      "bytes": 1396,
+      "sha256": "d78e95c7651639ed28c5f799385253961e6aa7d6f6e377f32cb1172d16d12787"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Libelium-SF12-615m-14dBm-125kHz.txt",
+      "bytes": 1266,
+      "sha256": "0cd2ece1d9cef57f201bcc0d2410621207beb4dba735a90679ce4a5f42498638"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Libelium-SF12-615m-1dBm-125kHz.txt",
+      "bytes": 1321,
+      "sha256": "aaf70111509a19a84d690e0d1cc0aa66a7fa889de475c1d06ae2c03e80c9cca3"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Libelium-SF12-615m-7dBm-125kHz.txt",
+      "bytes": 1342,
+      "sha256": "325c89cc8b30660863d642c61d8519e171f39e320070c2adc927d51b2e1891a1"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_LoS/Libelium-SF12-Move-1dBm-125kHz.txt",
+      "bytes": 1532,
+      "sha256": "c1a972547d76ef1e074be50284f3424486992f9c0b44511075558461beb43158"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_NLoS/Dra-SF12-1230m-14dBm-125kHz.txt",
+      "bytes": 1902,
+      "sha256": "2dad0d3f953946863e1d0295a576dc61933d0813f0ee29c99f46009406a54bfd"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_NLoS/Dra-SF12-1500m-14dBm-125kHz.txt",
+      "bytes": 2806,
+      "sha256": "488e3467901d914d825f7222b54122c3496015b8d6748498cdfaeba6d74f3978"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_NLoS/Dra-SF12-1700m-14dBm-125kHz.txt",
+      "bytes": 1588,
+      "sha256": "fba993db5ab5d2955ac30d2423c218024bfe6ffc4d0302244fc03b470a3b1ef0"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_NLoS/Dra-SF12-440m-14dBm-125kHz.txt",
+      "bytes": 1864,
+      "sha256": "384e1a5a777fe509a8d4348126c322ac5fe2aa62d09fb9a1bbe4e8ef42a90cb5"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_NLoS/Dra-SF12-610m-14dBm-125kHz.txt",
+      "bytes": 4427,
+      "sha256": "cd7df43f0d3f435aa33d935ebe3912b29e2e8bbb372ff68a4a87924dd85db6c2"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Ground_NLoS/Dra-SF12-930m-14dBm-125kHz.txt",
+      "bytes": 2327,
+      "sha256": "603cc1818ca7f4f55abc02da53589008636f937f8411240478b2a12dcb29e1a2"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Underground_NLoS/Dra-SF10-limitm-14dBm-125kHz.txt",
+      "bytes": 780,
+      "sha256": "aa9017de82caf711c7f324b715c7d3aae121f2929b0c1b7c00f8a706a7b42f53"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Underground_NLoS/Dra-SF11-148m-14dBm-125kHz.txt",
+      "bytes": 3994,
+      "sha256": "eba35e4736d58521adff074afe9a9e5a56dff3c15afb10eba670674b59d4a42e"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Underground_NLoS/Dra-SF11-limitm-14dBm-125kHz.txt",
+      "bytes": 641,
+      "sha256": "da2191e19151eb2a3206a63fab2c63439eec7f9a938ded21b3285b339ee87207"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Underground_NLoS/Dra-SF12-limitm-14dBm-125kHz.txt",
+      "bytes": 1377,
+      "sha256": "057fc0aadc1e50ac6e1f42092d8c6bcb9454d5a7e9e0f1d4cffeadaebc5d9242"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Underground_NLoS/Dra-SF7-limitm-14dBm-125kHz.txt",
+      "bytes": 5883,
+      "sha256": "102fd373f0ec2a501bf59998a7d7c220925ef9009fe55b3c4ad920282f286018"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Underground_NLoS/Dra-SF8-128m-14dBm-125kHz.txt",
+      "bytes": 3026,
+      "sha256": "1f9dffe4a1bdac07498e21e26b9c34c8208d8551d5456885078818372c32c09e"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Underground_NLoS/Dra-SF8-limitm-14dBm-125kHz.txt",
+      "bytes": 2527,
+      "sha256": "277d72ca5e01cf8c7c45283be09b5768ff35afd0faa285bc32ab1a7078a2375e"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Underground_NLoS/Dra-SF9-140m-14dBm-125kHz.txt",
+      "bytes": 3434,
+      "sha256": "d7d1a823ba0cba7b9bc2404c1a513264f0cff589a21b2ff2881e0104c2cf9bdb"
+    },
+    {
+      "relative_path": "Research_References/Datasets/Yifan_RSSI/Underground_NLoS/Dra-SF9-limitm-14dBm-125kHz.txt",
+      "bytes": 1551,
+      "sha256": "cfc9770126611f615fbdc127592bcb0efd4693d9a4f1addb93b4e2360d95d268"
+    },
+    {
+      "relative_path": "Research_References/Papers/ADRL/article.xml",
+      "bytes": 2035,
+      "sha256": "a173e5f60ebabf2d837533a694b96054ce277ffd01d574053a7465f32dff7122"
+    },
+    {
+      "relative_path": "Research_References/Papers/ADRL/crossref_metadata.json",
+      "bytes": 21269,
+      "sha256": "e6c74aeff27b0ccde33537da146580279b476fecab65315872d9882fdd525135"
+    },
+    {
+      "relative_path": "Research_References/Papers/D-LoRa/2501.12589.pdf",
+      "bytes": 2663427,
+      "sha256": "0bbfe3497eca5bbb29f1042ac0599c6e337e06bd2e3964b60cc58055df911e67"
+    },
+    {
+      "relative_path": "Research_References/Papers/Dynamic_Transmission_DRL/article.xml",
+      "bytes": 2030,
+      "sha256": "8d0be5e244a3dec3dae05fd51f433d5edfaedbaf53f21a4b6066c094d6348d1a"
+    },
+    {
+      "relative_path": "Research_References/Papers/Dynamic_Transmission_DRL/repository_download_response.html",
+      "bytes": 10540,
+      "sha256": "cf2a5ba2b43dce081efd76e7f8f341adf0de91f54ee8672963b3589f4fd5d8ec"
+    },
+    {
+      "relative_path": "Research_References/Papers/LP-MAB/article.html",
+      "bytes": 250998,
+      "sha256": "b49aa551936fc1d8143664d37e27d5e89bd5cc10cfc53ec15ba057c1c810b3a3"
+    },
+    {
+      "relative_path": "Research_References/Papers/LP-MAB/LICENSE.md",
+      "bytes": 7642,
+      "sha256": "1e950a32358912876fcd3ea0bdd975c9ea8a7822eddc3cda662817c3abe99b1c"
+    },
+    {
+      "relative_path": "Research_References/Papers/LP-MAB/README.md",
+      "bytes": 923,
+      "sha256": "35fd9f5450fe5d681ed67a8f154ad433a6d7fed3d7b60a4a94f448db3067e03e"
+    },
+    {
+      "relative_path": "Research_References/Papers/LP-MAB/repository_tree.json",
+      "bytes": 24514,
+      "sha256": "a52adb1a14fca8059dbead4750454020832e783f88dc8577e5f9cbe4a765d6f6"
+    },
+    {
+      "relative_path": "Research_References/Papers/SX1278_Multistory/article.html",
+      "bytes": 65214,
+      "sha256": "9876764ea7e0ad75828ef17fe1ab1e39c8bff0379aa7bbbc99669128abc2eaf5"
+    },
+    {
+      "relative_path": "Research_References/Papers/SX1278_Multistory/pdf_download_page.html",
+      "bytes": 37319,
+      "sha256": "0a7db6c6b04076003e927d67e83810d2cfa4237c6c00ba245bc07b1faf0a4da4"
+    },
+    {
+      "relative_path": "Research_References/Papers/SX1278_Multistory/TSP_CMC_52169.pdf",
+      "bytes": 1565508,
+      "sha256": "ce43acaf5795c624388e8c67b5a5ef52043c225b59902132187a44f620db3cd1"
+    },
+    {
+      "relative_path": "Research_References/Papers/WCNC_MAB/2410.11270.pdf",
+      "bytes": 889030,
+      "sha256": "3aaa2831c15b97a126fc027a74387099a4d67c7650afc73cd1537858f7de993d"
+    },
+    {
+      "relative_path": "Research_References/Semtech_Documentation/AN1200.22_download_page.html",
+      "bytes": 1359,
+      "sha256": "0495aa85d004c71dd35213f933332d84f95ccefa8dfbabe499a7c108a76a110b"
+    },
+    {
+      "relative_path": "Research_References/Semtech_Documentation/AN1200.22_public_delivery.html",
+      "bytes": 53747,
+      "sha256": "ce4f6914fb656317b892f12c1a1d7c07a7b96bcfcd87c7ce4caf3991420139ff"
+    },
+    {
+      "relative_path": "Research_References/Semtech_Documentation/datasheet_download_page.html",
+      "bytes": 1359,
+      "sha256": "efd78409311136933687d6eae5f2c7d467b11c3b5c6f59ce4b657da29312dfd7"
+    },
+    {
+      "relative_path": "Research_References/Semtech_Documentation/datasheet_public_delivery.html",
+      "bytes": 53747,
+      "sha256": "1b5e59083fa9a836173bde82d61af5a8f3cb723ed560c4bc69df0e523a23fd46"
+    },
+    {
+      "relative_path": "Research_References/Semtech_Documentation/lora-calculator.html",
+      "bytes": 146122,
+      "sha256": "3378848defdf7257611b616b29cf392d8c1a4756525c0a96b583dd13fffd0590"
+    },
+    {
+      "relative_path": "Research_References/Semtech_Documentation/sx1276_77_78_79.pdf",
+      "bytes": 3268248,
+      "sha256": "6c24c19ee54309633d4a9057bb8663d1aacdb7f456bebcc6973728a07bd7854e"
+    },
+    {
+      "relative_path": "Research_References/Semtech_Documentation/sx1276_product.html",
+      "bytes": 232616,
+      "sha256": "54f67b5b4e8afbbc7ae9006d210a3faaeb64fdb29fc99cd43b96e69d657867cc"
+    },
+    {
+      "relative_path": "Results/Reports/catalog_audit_execution.txt",
+      "bytes": 4260,
+      "sha256": "3586b6938862d59fc08d3d3b7aefd6b083e9be920ca60eeb57ef85e793ee18b5"
+    },
+    {
+      "relative_path": "Results/Reports/dataset_audit_execution.txt",
+      "bytes": 3324,
+      "sha256": "84b118f35c02d5fdc1d5b4aa6c56370ffe0f795826cc0fd5b89ff68f95372356"
+    },
+    {
+      "relative_path": "Results/Reports/legacy_audit_tests.txt",
+      "bytes": 1826,
+      "sha256": "31e5fe287c88ee4a5efa0599823fef23a4f6d961616f261046dd065a18ac27bc"
+    },
+    {
+      "relative_path": "Results/Reports/phase0_validation.json",
+      "bytes": 11171,
+      "sha256": "3a148153b56db2cb60a75cd62e103f7d9de02e027d063bb83a77e9f58c823d0d"
+    },
+    {
+      "relative_path": "Tests/Unit/test_legacy_audit.py",
+      "bytes": 5987,
+      "sha256": "e2542f4acafa3fb6c55a97227576aca7d0fc00c44e4e5d2c525aeaab66f51266"
+    },
+    {
+      "relative_path": "Tools/Data_Analysis/audit_dataset.py",
+      "bytes": 10424,
+      "sha256": "ae1df29e750f9be9f18e851239a64e9a1ee4c2ca4d91c29e3fe970ce1ed86d7a"
+    },
+    {
+      "relative_path": "Tools/Data_Analysis/audit_radio_catalog.py",
+      "bytes": 2745,
+      "sha256": "c8c19490c23251445b93a7d4d94f2e0965035f138aaf0f6667691d0a997515ce"
+    },
+    {
+      "relative_path": "Tools/Diagnostics/Copy_To_Desktop.ps1",
+      "bytes": 3490,
+      "sha256": "00fbf1229111d7d0889260ece9566d35990911afd884329ff249c7c964c3c117"
+    },
+    {
+      "relative_path": "Tools/Diagnostics/verify_phase0.py",
+      "bytes": 8739,
+      "sha256": "93aacb2fd57b58ff0cd5bebfe225f008b3b53f9610a17139a5f0a24206b5ca01"
+    }
+  ]
+}

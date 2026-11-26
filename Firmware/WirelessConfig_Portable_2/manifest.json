@@ -1,0 +1,115 @@
+{
+  "checkpoint": "2026-10-19 SOFTWARE_ONLY_STOPPED_FOR_MANUAL_VALIDATION",
+  "python_tests_distinct_passed": 67,
+  "final_affected_recheck_passed": 16,
+  "native_protocol_assertions": "PASS (current compiled test executed successfully; no hardware)",
+  "build_target": "esp32:esp32:esp32:FlashSize=4M,PartitionScheme=default",
+  "hardware_verified": false,
+  "original_sha256": {
+    "TX": "46b0a945e3d3209ca20c80c5be0e73f2f9d00557d8ec4e3a4d62ec6c41266ab9",
+    "RX": "1f5942edf2b69e4ea98f5dcec8059ee83964509ec93e12a50f97fe73d5561a30"
+  },
+  "original_real_updates": 4,
+  "files": {
+    "Firmware\\WirelessConfig_Portable_2\\TX\\Transmitter_Portable\\PortableProtocol.h": {
+      "sha256": "5cf12f8132e13beb259e521507450fa9be14611240b615801421cb835ebf4de3",
+      "bytes": 4058
+    },
+    "Firmware\\WirelessConfig_Portable_2\\TX\\Transmitter_Portable\\PortableRadio.h": {
+      "sha256": "fef9dc252c64881feb03631d118827007751e67411370a73fdcb92c24b64348c",
+      "bytes": 5734
+    },
+    "Firmware\\WirelessConfig_Portable_2\\TX\\Transmitter_Portable\\Transmitter_Portable.ino": {
+      "sha256": "008a19117fa7121ff82a80d5ea518770752d020bb9480f14c3e19c022fa484e9",
+      "bytes": 3678
+    },
+    "Firmware\\WirelessConfig_Portable_2\\RX\\Receiver_Portable\\PortableProtocol.h": {
+      "sha256": "5cf12f8132e13beb259e521507450fa9be14611240b615801421cb835ebf4de3",
+      "bytes": 4058
+    },
+    "Firmware\\WirelessConfig_Portable_2\\RX\\Receiver_Portable\\PortableRadio.h": {
+      "sha256": "fef9dc252c64881feb03631d118827007751e67411370a73fdcb92c24b64348c",
+      "bytes": 5734
+    },
+    "Firmware\\WirelessConfig_Portable_2\\RX\\Receiver_Portable\\Receiver_Portable.ino": {
+      "sha256": "9e7ba6e97a1dff5d07738920f9c5518e2d030f8f57c5f79b684aba40235c4643",
+      "bytes": 4596
+    },
+    "Firmware\\WirelessConfig_Portable_2\\Builds\\RX\\boot_app0.bin": {
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+      "bytes": 8192
+    },
+    "Firmware\\WirelessConfig_Portable_2\\Builds\\RX\\Receiver_Portable.ino.bin": {
+      "sha256": "9b9f3cef18fe7d2195cb22bfd0aac951e8b215df6e018d02ffdebff75bf1d9da",
+      "bytes": 289584
+    },
+    "Firmware\\WirelessConfig_Portable_2\\Builds\\RX\\Receiver_Portable.ino.bootloader.bin": {
+      "sha256": "427f96e10c620c4f062dab15da54fc45494d897e8397ae6f3aecc98c42d7e379",
+      "bytes": 24992
+    },
+    "Firmware\\WirelessConfig_Portable_2\\Builds\\RX\\Receiver_Portable.ino.merged.bin": {
+      "sha256": "a6d0b0f9fcfd8eac2d3775d85fa3e1d91710f0993440653020f1129a11de135d",
+      "bytes": 4194304
+    },
+    "Firmware\\WirelessConfig_Portable_2\\Builds\\RX\\Receiver_Portable.ino.partitions.bin": {
+      "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
+      "bytes": 3072
+    },
+    "Firmware\\WirelessConfig_Portable_2\\Builds\\TX\\boot_app0.bin": {
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+      "bytes": 8192
+    },
+    "Firmware\\WirelessConfig_Portable_2\\Builds\\TX\\Transmitter_Portable.ino.bin": {
+      "sha256": "d5dd2e3b6b637ddc2e7b41ef16881ed55bf5cc04d47b9c11c0bdb2ae1b59c865",
+      "bytes": 288944
+    },
+    "Firmware\\WirelessConfig_Portable_2\\Builds\\TX\\Transmitter_Portable.ino.bootloader.bin": {
+      "sha256": "427f96e10c620c4f062dab15da54fc45494d897e8397ae6f3aecc98c42d7e379",
+      "bytes": 24992
+    },
+    "Firmware\\WirelessConfig_Portable_2\\Builds\\TX\\Transmitter_Portable.ino.merged.bin": {
+      "sha256": "34576cfe035c4348cdd251209dd517a162b34049180e617b2a8a02e3fdcfd658",
+      "bytes": 4194304
+    },
+    "Firmware\\WirelessConfig_Portable_2\\Builds\\TX\\Transmitter_Portable.ino.partitions.bin": {
+      "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
+      "bytes": 3072
+    },
+    "Application\\Final\\portable.py": {
+      "sha256": "8c107a269545a4c52ca890be9c7b650b1c01b766e141827340cf12647e5e6792",
+      "bytes": 16835
+    },
+    "Application\\Final\\portable_live.py": {
+      "sha256": "10d0a94960310d27f9a41c91a54411e37a36552334d13d5899e6b7e80090d564",
+      "bytes": 15380
+    },
+    "Application\\Final\\learning.py": {
+      "sha256": "b7638118c00199d0b3986d4e9ed46b0385380e5f22cc200e88cb190786fd22b6",
+      "bytes": 10024
+    },
+    "Application\\Final\\store.py": {
+      "sha256": "98149b6fd2a2b44a32ef8b4ab707bb2399b43dae6e10c3d92b5a426a371ef348",
+      "bytes": 5232
+    },
+    "Application\\Final\\__init__.py": {
+      "sha256": "b4a0ad8bed4346fbb018c25ff8e691c53aa4a3e4e17345603f5b970f39251163",
+      "bytes": 465
+    },
+    "Application\\Final\\static\\portable_live.html": {
+      "sha256": "5f6a1637d7087fcd171b1b3c7f2b858e5e9a426eb17a791528284dc1387952cc",
+      "bytes": 13925
+    },
+    "Start_Legacy_Live.bat": {
+      "sha256": "4d01d4f1192b072b59fa45a69e0874b3b0960ac80f6b5ab4b0e215624a77e238",
+      "bytes": 345
+    },
+    "Tests\\Unit\\test_portable.py": {
+      "sha256": "d7836dee3f9a4870e8aae702a06f1b71e5c108d06513abd7cc8e68df1fee32e3",
+      "bytes": 8160
+    },
+    "Tests\\Firmware\\portable_protocol_test.cpp": {
+      "sha256": "db6ec82e9c6d8e12e3bdddda80d0ee89855e01aa0538756d625fdcf809b9d00f",
+      "bytes": 1630
+    }
+  }
+}

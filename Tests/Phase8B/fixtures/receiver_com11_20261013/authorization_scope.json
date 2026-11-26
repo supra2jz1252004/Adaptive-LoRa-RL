@@ -1,0 +1,15 @@
+{
+  "user_authorization": "User explicitly authorized one COM11 receiver-only read-only 115200 baud 30-second test on 2026-10-13; physically confirmed receiver identity, attached 433 MHz antenna, unchanged wiring and 3.3 V supply, and closed Arduino Serial Monitor/Plotter; accepts open/close reset risk; COM3 excluded; no serial commands, firmware, configuration changes, intentional RF, retries or reconnects.",
+  "port": "COM11",
+  "scope": "One receiver-only read-only capture, 115200 baud, maximum 30 seconds; stop afterward",
+  "antenna_wiring_and_port_confirmed": true,
+  "receiver_only": true,
+  "reset_risk_accepted": true,
+  "commands_authorized": false,
+  "transmitter_access_authorized": false,
+  "firmware_authorized": false,
+  "reconnect_authorized": false,
+  "intentional_rf_authorized": false,
+  "created_utc": "2026-10-13T16:41:14.834999+00:00",
+  "note": "Historical record only, not reusable or future-session authorization"
+}

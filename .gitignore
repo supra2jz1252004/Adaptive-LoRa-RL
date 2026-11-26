@@ -1,0 +1,56 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.log
+Logs/*
+!Logs/.gitkeep
+Research_References/**/*.zip
+Research_References/**/sigmfs/
+Research_References/**/sigmfs.zip
+Research_References/**/repository_download_response.html
+# Keep large downloaded source assets locally; source manifests remain versionable.
+Research_References/Datasets/LoRaIQ/dataset.csv
+Research_References/Datasets/P2P_Field_Test/measurements.csv
+Data/Raw/*.serial.txt
+Learned_Models/**/temporary_*
+
+# Session journals are preserved locally; export explicit evidence for version control.
+Data/Sessions/
+
+# Private configuration
+Configuration/Final_Private/
+*.pem
+*.key
+pair-key.hex
+.env
+.env.*
+!.env.example
+
+# Generated outputs
+Results/
+Runtime/
+Logs/
+Submission_Evidence/
+Research_References/
+
+# Firmware build artifacts
+Firmware/**/Builds/
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+
+# Temporary files
+*.bak
+*.backup
+*.tmp
+pip_cache/
+.pytest_cache/
+.vscode/
+.idea/
+

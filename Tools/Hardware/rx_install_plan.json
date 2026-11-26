@@ -1,0 +1,96 @@
+{
+  "schema": "rx-segment-install-1",
+  "version": "final-demo-1.0.1",
+  "port": "COM12",
+  "flash_size": 4194304,
+  "firmware_manifest_sha256": "301105803dfdedb0eb6e81f82796f84f026a3129ac7bab078a7b9bdc00ffd384",
+  "guard_sha256": "e2f6907810a6a3879a415cc7f3f4aa8c47f1883c96ee251862fc8146cb6c2ee9",
+  "vendor_manifest_sha256": "b6c82fd59f9635f6249bf411ed3991862be58c075500951165708780f0cfb2f0",
+  "config_sha256": "a8a0104e166249f6e51a1b7e9adfbfcb6b034f3650b9850617ac1db8d534554a",
+  "partitions": [
+    {
+      "name": "nvs",
+      "type": 1,
+      "subtype": 2,
+      "offset": 36864,
+      "size": 20480,
+      "flags": 0
+    },
+    {
+      "name": "otadata",
+      "type": 1,
+      "subtype": 0,
+      "offset": 57344,
+      "size": 8192,
+      "flags": 0
+    },
+    {
+      "name": "app0",
+      "type": 0,
+      "subtype": 16,
+      "offset": 65536,
+      "size": 1310720,
+      "flags": 0
+    },
+    {
+      "name": "app1",
+      "type": 0,
+      "subtype": 17,
+      "offset": 1376256,
+      "size": 1310720,
+      "flags": 0
+    },
+    {
+      "name": "spiffs",
+      "type": 1,
+      "subtype": 130,
+      "offset": 2686976,
+      "size": 1441792,
+      "flags": 0
+    },
+    {
+      "name": "coredump",
+      "type": 1,
+      "subtype": 3,
+      "offset": 4128768,
+      "size": 65536,
+      "flags": 0
+    }
+  ],
+  "partition_sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
+  "segments": [
+    {
+      "offset": 4096,
+      "file": "Builds/RX/RX.ino.bootloader.bin",
+      "size": 24992,
+      "erase_end": 32768,
+      "sha256": "427f96e10c620c4f062dab15da54fc45494d897e8397ae6f3aecc98c42d7e379"
+    },
+    {
+      "offset": 57344,
+      "file": "Builds/RX/boot_app0.bin",
+      "size": 8192,
+      "erase_end": 65536,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    {
+      "offset": 65536,
+      "file": "Builds/RX/RX.ino.bin",
+      "size": 325488,
+      "erase_end": 393216,
+      "sha256": "6e97fa27955d48d1bd12ac4ab931c831fa9ca74d1f929f9c29a01749f2317896"
+    }
+  ],
+  "preserved_ranges": [
+    [
+      32768,
+      57344
+    ]
+  ],
+  "nvs_preserved_until_first_boot": true,
+  "requires_current_backup_partition_match": true,
+  "install_changes_otadata": true,
+  "app_only_rejected": "Current active slot, bootloader and current firmware unknown; bootloader + otadata + ota_0 application are installed together.",
+  "application_boot_authorized": false,
+  "hardware_authorized": false
+}

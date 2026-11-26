@@ -1,0 +1,17 @@
+# Self-learning implementation
+
+Model: constrained-contextual-cost-1, a cost-aware contextual bandit. This is immediate-outcome reinforcement learning, not new Q-learning and not a long-horizon value optimizer. Existing frozen Q and DCTS remain benchmark references; their tables/posteriors were not imported or retrained.
+
+Context is fixed before a window: supplied scenario plus the previous complete window's PDR bin and trailing loss-burst bin. START represents no prior valid window. RSSI/SNR remain received-packet diagnostics; missing RSSI is not invented for lost packets. Distance is operator metadata, not GPS or a policy shortcut.
+
+An accepted window has exactly ten attributable TX attempts with local-start and completion bitmaps, matching node/boot/session/transaction/attempt identities, authenticated frames, qualified build/PHY/coverage evidence, uninterrupted serial telemetry and a final summary. Leading/trailing losses inside the bounded interval count; duplicate DATA does not. Missing summary, restart, gaps, malformed/invalid measurements or unqualified PHY withhold the reward. This conditional measurement profile is narrower than all-emission physical PDR.
+
+The update stores successes, failures, observed PDR, reward=PDR−target, theoretical delivery-airtime cost, source hashes and coverage receipt. Statistics update the applied action even when the recommendation differs. A physical store additionally requires the in-process measurement gate's exact issued digest. Synthetic and physical stores have different domains and cannot mix.
+
+Selection first requires a current hardware qualification and enough recent evidence: default50 attempts,5 windows,2 distinct RF sessions, and Wilson95% lower bound≥0.90. The default recent limit is30 windows and1hour; two consecutive below-target windows trigger reassessment. Among eligible candidates choose lowest estimated delivery airtime, with10% gain and3-window dwell hysteresis and a switching charge. No eligible option means qualified rendezvous fallback or UNKNOWN, never a fabricated feasible option. Explicitly permitted exploration proposes only a qualified bounded trial and does not relabel low evidence as reliability support.
+
+Settings: Configuration/final_settings.json; targets/thresholds are validated. Changing thresholds re-evaluates persisted counts; each stored update records its original target/reward. For a scientific comparison use a new store/configuration version and disclose the change. Distinct protocol sessions are additional evidence, not proof of independent trials.
+
+SQLite uses WAL, FULL synchronous commits, one transaction per experience/update, record hashes and integrity checks. Restart loads history. Checkpoints are immutable by content hash; import restores into a NEW store. Corruption stops loading, preserving the damaged file. Exports contain snapshots and checkpoint paths. The dashboard's read-only export replay cannot arm or train.
+
+Synthetic tests show changed choices with additional evidence, cheap reliable selection, cheap unreliable rejection, deterioration, hysteresis and persistence. They do not prove real improvement. Before claiming improvement, freeze a checkpoint, evaluate a later independent/matched session against fixed baselines, retain failures/censored windows, and compare reliability and cost under comparable conditions. No such physical evaluation has yet occurred.

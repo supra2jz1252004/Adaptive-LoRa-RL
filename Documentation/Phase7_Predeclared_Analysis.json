@@ -1,0 +1,181 @@
+{
+  "declared_utc": "2026-10-08T08:51:01.820390+00:00",
+  "before_new_derived_tables": true,
+  "prior_test_results_already_known": true,
+  "not_prospective_unseen_test_selection": true,
+  "configuration": {
+    "analysis_version": "0.7.0",
+    "protocol_version": "7.0",
+    "phase": "PHASE7_ONLY",
+    "analysis_kind": "RETROSPECTIVE_FROZEN_EVIDENCE_SYNTHESIS",
+    "prior_test_results_known": true,
+    "controllers": [
+      "FIXED_ID_1",
+      "FIXED_ID_27",
+      "FIXED_ID_63",
+      "BEST_FIXED_TRAIN_SELECTED_66",
+      "RULE_HYSTERESIS_V1",
+      "PRIMARY_Q",
+      "PRIMARY_DCTS",
+      "DCUCB"
+    ],
+    "primary_window": 10,
+    "test_seeds": [
+      3000,
+      3001,
+      3002,
+      3003,
+      3004,
+      3005,
+      3006,
+      3007,
+      3008,
+      3009,
+      3010,
+      3011
+    ],
+    "attempts_per_session": 360,
+    "target": 0.9,
+    "payload_bytes": 32,
+    "cost_normalizer_ms": 2269.184,
+    "reward_version": "4.0",
+    "simulator_version": "4.0",
+    "catalog_version": "legacy72-v1",
+    "input_builds": {
+      "Phase3": "95d8560778d151706a53d106",
+      "Phase4": "908ddd4dc0c315fa6734c059",
+      "Phase5": "f0435d7a6d09ccdf32268391",
+      "Phase6": "b893b9679aa9eba3a6e79438",
+      "Phase6B": "42822a2041c95a6bd4af725c"
+    },
+    "q_model_id": "369939d72126e22db5615161",
+    "dcts_model_id": "3d558b4c16318a64d97e4276",
+    "ucb_model_id": "0eeea072b0dd0443bb065787",
+    "q_selection_id": "362f6fa061a6043b66d2377a",
+    "bandit_selection_id": "45fb131886418df66e1bc5f7",
+    "uncertainty": {
+      "unit": "INDEPENDENT_SIMULATED_TEST_SESSION",
+      "method": "DESCRIPTIVE_PAIRED_MEAN_MEDIAN_SAMPLE_SD_MIN_MAX",
+      "pairs": "ALL_28_UNORDERED_PRIMARY_PAIRS_WITH_DECLARED_LEFT_MINUS_RIGHT_ORDER",
+      "bootstrap": false,
+      "seed": null
+    },
+    "pareto": {
+      "tolerance": 1e-12,
+      "rule": "All objectives no worse within tolerance; at least one strictly better beyond tolerance. Exact ties do not dominate.",
+      "metric_sets": {
+        "PDR_AIRTIME": {
+          "pdr": "max",
+          "mean_airtime_ms": "min"
+        },
+        "TARGET_AIRTIME": {
+          "target_fraction": "max",
+          "mean_airtime_ms": "min"
+        },
+        "PDR_SWITCHING": {
+          "pdr": "max",
+          "switches_per_session": "min"
+        },
+        "ZERO_RX_AIRTIME": {
+          "zero_rx_windows": "min",
+          "mean_airtime_ms": "min"
+        },
+        "POST_OUTAGE_RECOVERY_AIRTIME": {
+          "post_outage_recovered_fraction": "max",
+          "post_outage_recovery_windows_conditional_mean": "min",
+          "mean_airtime_ms": "min"
+        },
+        "RELIABILITY_AIRTIME_SWITCHING": {
+          "target_fraction": "max",
+          "pdr": "max",
+          "zero_rx_windows": "min",
+          "mean_airtime_ms": "min",
+          "switches_per_session": "min"
+        }
+      }
+    },
+    "regime_analysis": {
+      "regimes": [
+        "STRONG",
+        "MODERATE",
+        "WEAK",
+        "VERY_WEAK",
+        "OUTAGE",
+        "RECOVERY"
+      ],
+      "aggregation": "POOLED_RX_OVER_ATTEMPTS; POOLED_TARGET_OVER_WINDOWS",
+      "non_outage": "SEPARATE_DIAGNOSTIC_ONLY",
+      "outage_kept_in_primary": true
+    },
+    "sensitivities": {
+      "q_gamma": [
+        0.0,
+        0.5,
+        0.9
+      ],
+      "dcts_lambda": [
+        0.98,
+        1.0,
+        0.95
+      ],
+      "windows": [
+        5,
+        10,
+        20
+      ],
+      "representatives": "USE_ORIGINAL_VALIDATION_SELECTED_MODELS_ONLY",
+      "missing_ucb_5_20": "NOT_AVAILABLE_DO_NOT_INVENT",
+      "primary_unchanged": true
+    },
+    "switching_penalty_ms": [
+      0,
+      50,
+      200,
+      1000
+    ],
+    "switching_sensitivity": "HYPOTHETICAL_POSTPROCESS_ONLY: total applied switches * penalty / attempted packets; original ToA and reward unchanged",
+    "reliability_qualification": {
+      "require_independent_future_physical_test": true,
+      "require_valid_attempt_boot_session_accounting": true,
+      "require_measured_phy_cost_and_recovery": true,
+      "confidence_bound_established": false
+    },
+    "training": false,
+    "new_simulations": false,
+    "hardware_access": false,
+    "historical_counterfactual_scoring": false,
+    "live_shadow_implemented": false,
+    "autonomous_control": false,
+    "phase8_started": false
+  },
+  "configuration_sha256": "2fa6a4c1fb811ec9d425d6afefe5b87b7179f92e71880b0166b01310df5a21a1",
+  "input_manifest_sha256": {
+    "Phase3": "4c0c0af6b076190511a1349841cd48075e176b46a6b402ae979da3f57dd39708",
+    "Phase4": "6e0662f1c2d55d9b37b782925a1fa12b7c651adcfd2f11d781ecdb79e8f69a81",
+    "Phase5": "370251995474a7b2ab4306b87d2456703d1771a4815bbda1ac72f108764173f4",
+    "Phase6": "ca3ffec06e0288e7d02243ad0a78363753a5ddfd1eb888b704d41ecb820e6ff7",
+    "Phase6B": "c35dcb37ad3c53ca86d7dcf697e58d32f4c78ad3a984a7af56e8bb7a4b1dc05f"
+  },
+  "authoritative_documents_read_sha256": {
+    "PROJECT_STATUS.md": "cf174f40aa98efcdc66f14df3a2982895be86510ea6165143356cd927c1ec5d1",
+    "PROJECT_MANUAL.md": "0886d2a80a87a8a04619c954aa52f77d51eb324adba9993b3dea21ab8077ac3d",
+    "CHATGPT_HANDOFF.md": "68092be278b4340a3aa5473cd33b88f4869ffb329640e1f4c88f4b670ab7e448",
+    "PHASE_6B_REPORT.md": "ff96a171fd42b4e53d2292e3c83d1dbfd483558fc6a6455c2fd5098283d47d09",
+    "PHASE_6_REPORT.md": "d28b14e77cb31185eedd71fe57e054b4b86117cc5b50bbdaa76c9b8141e3bb3d",
+    "PHASE_5_REPORT.md": "dd4866a28151dfbf2686248bb5f622e5f95c607454caf4f48b9a3a4eaa4ec1f3",
+    "PHASE_4_REPORT.md": "363cf729d66db0e48ea40891fbf4e31a768218f1161c50c4af096f44cdce26d9",
+    "README.md": "1916ece78eeef6f9e4d2d97d88594de9049483ac8d98f2b7a920b7d8c2efc26a",
+    "Documentation/Phase6B_Bandit_Protocol.md": "e9ef3bd41e9867f102b845629ea187b2f324c0ed36e52886cf3e4d0d2a4d5801",
+    "Documentation/Phase6B_Predeclared_Protocol.json": "29695eddfc3860886e42b737e5d1407346b659c14841c77a49b200bd3acef15f",
+    "Documentation/Phase6_Q_Protocol.md": "eef882340c962b6441bfe78ad82541f76af3d6d53922752695d79e51b6145cf6",
+    "Documentation/Phase6_Predeclared_Protocol.json": "8c9c7f12f79662c69501cd99917c980d8a07343bf50d1985ee3a1d761f1d61c7",
+    "Documentation/Phase5_Baseline_Protocol.md": "73b3a0efb844f7ec5abc9cf3a40f7602b523ce357534ec8f173aa1b1abb355bc",
+    "Documentation/Phase5_Predeclared_Protocol.json": "c343017e459784e0f9c400c1e62806a6a1ad2e80a85e35c7404c65381c01fc89",
+    "Documentation/Phase4_Environment.md": "7ae3e0201f37ac646dc0336b7d4b991f816c7e86ca0afcf74b9900b8a41f965f",
+    "Documentation/Reward_Design.md": "d30d7521a866bda92989179c77c087ad670899cdd6b5005fa45fdbaa5f590d76",
+    "Documentation/System_Architecture.md": "d5aa4bbdaf8069b896c0a487e156522367407fbd9944370166bfc5bd519aad6c",
+    "Documentation/Testing_Manual.md": "60eeb1c343dc2535ebcc048f8adcdefaaf2d09a58dfa5c1bf666e360eb0c25a6",
+    "Documentation/Change_Log.md": "4d111628c9d45ec895b6fa5e75453fce6f103b00190ec1a877d6f612532f42ae"
+  },
+  "user_request_sha256": "22ba67ada039b9bf3d1548ffec5cdffd9bc7863f02d25141241381fda411f61e"
+}

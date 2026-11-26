@@ -1,0 +1,32 @@
+[
+  {
+    "source_path": "C:\\Users\\Supratim Das\\OneDrive\\Documents\\Arduino\\libraries\\LoRa\\src\\LoRa.cpp",
+    "project_path": "Firmware/Stable_Backup/Installed_Libraries/LoRa/src/LoRa.cpp",
+    "bytes": 16565,
+    "sha256": "476fe50d9ed45921def07a2c9268692bd42e272f9522b966a2d70114c10566de"
+  },
+  {
+    "source_path": "C:\\Users\\Supratim Das\\OneDrive\\Documents\\Arduino\\libraries\\LoRa\\src\\LoRa.h",
+    "project_path": "Firmware/Stable_Backup/Installed_Libraries/LoRa/src/LoRa.h",
+    "bytes": 3161,
+    "sha256": "7ffa96b411079672ab2609f4bd3d9ce6fb7c8c283d2d490c019c739fa1b40cd9"
+  },
+  {
+    "source_path": "C:\\Users\\Supratim Das\\OneDrive\\Documents\\Arduino\\libraries\\LoRa\\library.properties",
+    "project_path": "Firmware/Stable_Backup/Installed_Libraries/LoRa/library.properties",
+    "bytes": 374,
+    "sha256": "5781a3ff56f4f61854c9a04ad9083090c32dc59382a1e836efd31c2e7b4bbdb9"
+  },
+  {
+    "source_path": "C:\\Users\\Supratim Das\\OneDrive\\Documents\\Arduino\\libraries\\LoRa\\LICENSE",
+    "project_path": "Firmware/Stable_Backup/Installed_Libraries/LoRa/LICENSE",
+    "bytes": 1071,
+    "sha256": "51381763b5b9f973217c4c7743bb734344d8d6a484c2e1932e1975c50d532ee7"
+  },
+  {
+    "source_path": "C:\\Users\\Supratim Das\\OneDrive\\Documents\\Arduino\\libraries\\TinyGPSPlus\\library.properties",
+    "project_path": "Firmware/Stable_Backup/Installed_Libraries/TinyGPSPlus/library.properties",
+    "bytes": 539,
+    "sha256": "ac4ab1359a882f23a67be0a38a906c1ade13cac19c7018a9135ee1dbe63a00da"
+  }
+]

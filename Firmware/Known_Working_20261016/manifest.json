@@ -1,0 +1,120 @@
+{
+  "captured_utc": "2026-10-16T11:33:43.690517+00:00",
+  "evidence": "User confirms these reuploaded sketches currently communicate; no serial verification performed",
+  "hardware_access": false,
+  "uploaded_binary_hash": null,
+  "upload_board_options": {
+    "board": "unknown",
+    "flash_size": "unknown",
+    "partition_scheme": "unknown",
+    "source": "user confirmation; do not assume they match final-demo-1.0.1 build options"
+  },
+  "ports_user_reported": {
+    "RX": "COM12",
+    "TX": "COM3"
+  },
+  "pins": {
+    "SCK": 18,
+    "MISO": 19,
+    "MOSI": 23,
+    "CS": 5,
+    "RST": 14,
+    "DIO0": 26,
+    "GPS_RX": 16,
+    "GPS_TX": 17
+  },
+  "source_settings": {
+    "frequency_hz": 433000000,
+    "usb_baud": 115200,
+    "startup_data": {
+      "sf": 7,
+      "bw_hz": 125000,
+      "cr_denominator": 5,
+      "tx_dbm": 10
+    },
+    "control": {
+      "sf": 9,
+      "bw_hz": 125000,
+      "cr_denominator": 5,
+      "tx_dbm": 17
+    },
+    "sync_word": "0x12",
+    "crc": true,
+    "tx_send_interval_ms": 2000,
+    "gps_baud": 9600,
+    "configuration_catalog": 72
+  },
+  "actual_runtime_settings": "User confirms startup configurations; no NEXT/SET/CFG since latest uploads. No direct telemetry/register read performed.",
+  "power": "User confirms unchanged 3.3 V radio supply and antennas; no new physical inspection",
+  "libraries": {
+    "LoRa": {
+      "installed_version": "0.8.0",
+      "source": "C:\\Users\\Supratim Das\\OneDrive\\Documents\\Arduino\\libraries\\LoRa",
+      "used_in_last_upload": "not independently verified"
+    },
+    "TinyGPSPlus": {
+      "installed_version": "1.0.3",
+      "source": "C:\\Users\\Supratim Das\\OneDrive\\Documents\\Arduino\\libraries\\TinyGPSPlus",
+      "used_in_last_upload": "not independently verified"
+    }
+  },
+  "files": [
+    {
+      "role": "RX",
+      "original": "C:\\Users\\Supratim Das\\OneDrive\\Desktop\\IoT\\LoRa with RL\\Receiver_WirelessConfig\\Receiver_WirelessConfig.ino",
+      "copy": "RX/Receiver_WirelessConfig/Receiver_WirelessConfig.ino",
+      "bytes": 12189,
+      "sha256": "1f5942edf2b69e4ea98f5dcec8059ee83964509ec93e12a50f97fe73d5561a30"
+    },
+    {
+      "role": "TX",
+      "original": "C:\\Users\\Supratim Das\\OneDrive\\Desktop\\IoT\\LoRa with RL\\Transmitter_WirelessConfig\\Transmitter_WirelessConfig.ino",
+      "copy": "TX/Transmitter_WirelessConfig/Transmitter_WirelessConfig.ino",
+      "bytes": 9233,
+      "sha256": "46b0a945e3d3209ca20c80c5be0e73f2f9d00557d8ec4e3a4d62ec6c41266ab9"
+    },
+    {
+      "original": "C:\\Users\\Supratim Das\\OneDrive\\Documents\\Arduino\\libraries\\LoRa\\library.properties",
+      "copy": "Libraries/LoRa/library.properties",
+      "bytes": 374,
+      "sha256": "5781a3ff56f4f61854c9a04ad9083090c32dc59382a1e836efd31c2e7b4bbdb9"
+    },
+    {
+      "original": "C:\\Users\\Supratim Das\\OneDrive\\Documents\\Arduino\\libraries\\LoRa\\src\\LoRa.cpp",
+      "copy": "Libraries/LoRa/src/LoRa.cpp",
+      "bytes": 16565,
+      "sha256": "476fe50d9ed45921def07a2c9268692bd42e272f9522b966a2d70114c10566de"
+    },
+    {
+      "original": "C:\\Users\\Supratim Das\\OneDrive\\Documents\\Arduino\\libraries\\LoRa\\src\\LoRa.h",
+      "copy": "Libraries/LoRa/src/LoRa.h",
+      "bytes": 3161,
+      "sha256": "7ffa96b411079672ab2609f4bd3d9ce6fb7c8c283d2d490c019c739fa1b40cd9"
+    },
+    {
+      "original": "C:\\Users\\Supratim Das\\OneDrive\\Documents\\Arduino\\libraries\\TinyGPSPlus\\library.properties",
+      "copy": "Libraries/TinyGPSPlus/library.properties",
+      "bytes": 539,
+      "sha256": "ac4ab1359a882f23a67be0a38a906c1ade13cac19c7018a9135ee1dbe63a00da"
+    },
+    {
+      "original": "C:\\Users\\Supratim Das\\OneDrive\\Documents\\Arduino\\libraries\\TinyGPSPlus\\src\\TinyGPS++.cpp",
+      "copy": "Libraries/TinyGPSPlus/src/TinyGPS++.cpp",
+      "bytes": 12959,
+      "sha256": "904b28be515b2b006afd25a7f54c510006edc2d33edf03b834936896a883804d"
+    },
+    {
+      "original": "C:\\Users\\Supratim Das\\OneDrive\\Documents\\Arduino\\libraries\\TinyGPSPlus\\src\\TinyGPS++.h",
+      "copy": "Libraries/TinyGPSPlus/src/TinyGPS++.h",
+      "bytes": 8010,
+      "sha256": "8f91db05dbf242ef9c349723d21f9c5342a4848e55631b68cd78fb32e0e2c941"
+    },
+    {
+      "original": "C:\\Users\\Supratim Das\\OneDrive\\Documents\\Arduino\\libraries\\TinyGPSPlus\\src\\TinyGPSPlus.h",
+      "copy": "Libraries/TinyGPSPlus/src/TinyGPSPlus.h",
+      "bytes": 1110,
+      "sha256": "75a730dc1fa0225d49feadc89d32558c17e2dc849532797b25960432b1eba03b"
+    }
+  ],
+  "prior_A2_authorization": "revoked/superseded by reupload and latest instruction; fresh approval required for both boards"
+}

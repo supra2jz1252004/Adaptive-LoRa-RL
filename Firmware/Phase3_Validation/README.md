@@ -1,0 +1,11 @@
+# Phase 3 isolated firmware candidates
+
+Version 0.3.0. **OFFLINE ONLY — NOT ESP32-COMPILED OR PHYSICALLY VALIDATED. STOP FOR REVIEW.**
+
+`LoRa_0.8.0_ldro1` preserves the archived LoRa 0.8.0 API and changes only the LDRO comparison in `setLdoFlag`, plus local package name/version. `LDRO_CHANGE.patch` and `candidate_manifest.json` identify the change. The installed Arduino library and stable backups are unchanged. The original and candidate sources are host-compiled against a simulated SPI register bank by the Python tests; this is not an ESP32 build.
+
+`PhyProbe/PhyProbe.ino` is a manually controlled diagnostic sketch for either node. It boots idle, uses GPIO18/19/23/5 SPI, reset14 and DIO0=26, and 115200 USB serial. It has no GPS, wireless handshake, adaptive selection or durable logging. It accepts `READ`, `STOP`, `ROLE,RX`, `ROLE,TX`, `CFG,1` through `CFG,72`, `ARM,<printed_boot_id>`, and exactly `SEND,32,3,10000` or `SEND,64,3,10000`. Sending consumes the arm permission for one finite batch; invalid commands and configuration/role changes disarm it. Transmission uses asynchronous `endPacket(true)` and a 10-second IRQ timeout so USB STOP can be processed. It is a diagnostic-only candidate, not a recovery update to the production firmware.
+
+The probe explicitly sets preamble8, unlike the legacy sketch's reset-default assumption. It does not change the library's RegOpMode LF-bank behavior. That discrepancy must be reviewed before RF approval. Boot randomness and USB timestamps are diagnostics, not a complete mobile attempt ledger. Fixed payloads contain 32 or 64 ASCII `P` bytes; they are not legacy DATA records and must not be fed to the historical recorder.
+
+The exact future build, connection, command, observation and rollback procedure is in [the hardware plan](../../Documentation/Phase3_Hardware_Validation_Plan.md). Arduino CLI/core/FQBN/ports have not been established. Do not run a build, open ports, flash or transmit until the user approves the appropriate stage. Build with an explicit local library selection and verify the verbose build path; never install this candidate globally. Rollback means selecting the preserved original library/source for a separately approved build and restoring both nodes together. Rebooting this probe returns it to idle configuration1.

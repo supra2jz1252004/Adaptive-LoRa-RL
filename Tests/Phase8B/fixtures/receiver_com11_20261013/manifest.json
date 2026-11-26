@@ -1,0 +1,9 @@
+{
+  "files": {
+    "authorization_scope.json": "6b22a1f91a50e5f481d53dd41e6ac1fe0399fdf8624efcf05e91a28ad0a9754a",
+    "capture_report.json": "7dc006c2568be85fd8cfe2e25ddec6272c433758de78a0b2259efbda68709b3a",
+    "parsed_events.jsonl": "bdc4cbeab603cf1eff1e3ac3e9af11fcac77b2341267ddd09b2815b127a5f739",
+    "raw_serial.jsonl": "eb99ab83adf17fc5d265e0f1779ec3f98a03e27a0f3648020b44de00a2c7c914"
+  },
+  "capture_script_sha256": "a0d61613840e1c6252db32e8581a37f2b2d0d9998189f2e307d72c23f25c7c27"
+}

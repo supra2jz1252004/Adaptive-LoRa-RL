@@ -1,0 +1,156 @@
+{
+  "version": "phase0-audit-1",
+  "source_sha256": "414699cf70f1c7cdad62ce29a42cc427ee7c3dc077dc108786efafc698590718",
+  "rows": 1752,
+  "runs": 44,
+  "received": 872,
+  "lost": 880,
+  "floors": [
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14"
+  ],
+  "places": [
+    "Floor"
+  ],
+  "configurations": [
+    {
+      "sf": "7",
+      "bandwidth_khz": "125",
+      "coding_rate": "CR4_5",
+      "tx_power_dbm": "10",
+      "attempts": 298,
+      "received": 135,
+      "lost": 163,
+      "runs": 9,
+      "pdr": 0.45302013422818793,
+      "review_attempts": 286,
+      "review_received": 125
+    },
+    {
+      "sf": "7",
+      "bandwidth_khz": "125",
+      "coding_rate": "CR4_5",
+      "tx_power_dbm": "14",
+      "attempts": 403,
+      "received": 202,
+      "lost": 201,
+      "runs": 11,
+      "pdr": 0.5012406947890818,
+      "review_attempts": 402,
+      "review_received": 201
+    },
+    {
+      "sf": "7",
+      "bandwidth_khz": "125",
+      "coding_rate": "CR4_5",
+      "tx_power_dbm": "17",
+      "attempts": 295,
+      "received": 166,
+      "lost": 129,
+      "runs": 7,
+      "pdr": 0.5627118644067797,
+      "review_attempts": 291,
+      "review_received": 163
+    },
+    {
+      "sf": "7",
+      "bandwidth_khz": "125",
+      "coding_rate": "CR4_7",
+      "tx_power_dbm": "10",
+      "attempts": 326,
+      "received": 167,
+      "lost": 159,
+      "runs": 9,
+      "pdr": 0.5122699386503068,
+      "review_attempts": 323,
+      "review_received": 164
+    },
+    {
+      "sf": "7",
+      "bandwidth_khz": "125",
+      "coding_rate": "CR4_7",
+      "tx_power_dbm": "14",
+      "attempts": 430,
+      "received": 202,
+      "lost": 228,
+      "runs": 8,
+      "pdr": 0.4697674418604651,
+      "review_attempts": 430,
+      "review_received": 202
+    }
+  ],
+  "row_issues": {},
+  "quarantine_runs": [
+    "RUN_20260912_000501",
+    "RUN_20260912_011317",
+    "RUN_20260912_013704",
+    "RUN_20260912_161014",
+    "RUN_20260912_163747",
+    "RUN_20260912_165020",
+    "RUN_20260912_170636"
+  ],
+  "quarantine_rows": 20,
+  "quarantine_received": 17,
+  "runs_with_initial_loss_rows": [
+    "RUN_20260912_204210",
+    "RUN_20260912_204722",
+    "RUN_20260912_205001",
+    "RUN_20260912_205254",
+    "RUN_20260912_205517"
+  ],
+  "initial_loss_rows": 38,
+  "gps_fix_received": {
+    "0": 871,
+    "1": 1
+  },
+  "satellites_received": {
+    "0": 860,
+    "3": 7,
+    "4": 5
+  },
+  "rssi_range": [
+    -111.0,
+    -59.0
+  ],
+  "snr_range": [
+    -10.25,
+    10.5
+  ],
+  "time_range": [
+    "2026-09-12T00:05:03.740",
+    "2026-09-12T20:56:36.255"
+  ],
+  "gap_normalized_interval_median": 1.995,
+  "gap_normalized_interval_min": 1.948,
+  "gap_normalized_interval_max": 2.054,
+  "window_benchmark": [
+    {
+      "size": 5,
+      "full_windows": 335,
+      "zero_reception": 103,
+      "target_met": 89,
+      "excluded_tail_rows": 57
+    },
+    {
+      "size": 10,
+      "full_windows": 160,
+      "zero_reception": 28,
+      "target_met": 43,
+      "excluded_tail_rows": 132
+    },
+    {
+      "size": 20,
+      "full_windows": 69,
+      "zero_reception": 1,
+      "target_met": 14,
+      "excluded_tail_rows": 352
+    }
+  ]
+}

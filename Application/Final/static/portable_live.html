@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adaptive LoRa · Field Observer</title>
+<style>
+:root{color-scheme:light;--ink:#172e3b;--muted:#536673;--teal:#006e72;--line:#d8e1e5;--paper:#f3f5f6;--warn:#795008;--red:#a12c2d;--green:#23664d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1560px;margin:auto;padding:22px 28px 32px}
+a{color:var(--teal);text-underline-offset:3px}
+button,select,summary,a{-webkit-tap-highlight-color:transparent}
+:is(button,select,summary,a):focus-visible{outline:3px solid #00868e;outline-offset:4px}
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.brand-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand-mark{width:28px;height:28px;border:1.5px solid var(--teal);display:grid;place-items:center;color:var(--teal);border-radius:5px;flex:none}
+.brand-mark svg{width:18px;height:18px}
+h1{font-size:25px;letter-spacing:-.8px;line-height:1.2;margin:0;font-weight:650}
+h2{font-size:16px;line-height:1.35;letter-spacing:-.2px;margin:0;font-weight:650}
+h3{font-size:14px;margin:0;font-weight:650}
+p{margin:4px 0}
+.sub{color:var(--muted);font-size:12px}
+.header-state{text-align:right;max-width:350px;flex-shrink:0}
+.label{font-size:11px;font-weight:650;color:var(--muted);letter-spacing:.3px}
+.lock{font-size:11px;font-weight:650;letter-spacing:.35px;margin-top:4px;color:var(--teal)}
+.profile{font-family:Consolas,"Cascadia Code",monospace;font-size:11px;letter-spacing:0;background:#e8eff1;border:1px solid #d1dfe3;border-radius:4px;padding:3px 7px;overflow-wrap:anywhere}
+.banner{font-size:11px;line-height:1.4;color:var(--muted);padding:9px 0 7px}
+.banner.sample{color:var(--warn);font-weight:650}
+.toolbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.session-bar{background:white;border:1px solid var(--line);border-radius:6px;padding:10px 12px;justify-content:space-between}
+.session-meta,.session-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;min-width:0}
+.session-meta strong{font:600 11px/1.4 Consolas,monospace;color:var(--ink);border-right:1px solid var(--line);padding-right:14px;overflow-wrap:anywhere}
+.session-actions{gap:8px}
+button,select{font:inherit;background:#fff;color:var(--ink);border:1px solid #b6c4cb;padding:6px 10px;border-radius:4px;min-height:34px;cursor:pointer}
+select{min-width:85px}
+button:hover:enabled{background:#edf3f4;border-color:#668a97}
+button:disabled{color:#77848d;border-color:#dce3e7;background:#f4f6f7;cursor:not-allowed}
+#stop{border-color:#d2acac;color:#973335}
+#stop:hover:enabled{background:#fff0ef}
+#stop:disabled{color:#77848d;border-color:#dce3e7;background:#f4f6f7}
+.session-actions a{padding:6px 5px;white-space:nowrap;font-weight:600}
+.status-area{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;margin:12px 0 16px;align-items:start}
+.status-area .label{margin-bottom:3px}
+.notice{margin:0;overflow-wrap:anywhere;line-height:1.5;font-size:12px;color:var(--warn);border-left:3px solid #c69b4e;padding:7px 10px;background:#fbf7ed;border-radius:0 3px 3px 0}
+.notice.good{color:var(--green);border-color:#3c8b6c;background:#edf6f1}
+.notice.error{color:#8e2427;border:1px solid #dfb0b0;border-left:4px solid #b83b40;background:#fff0ef;font-weight:650}
+.status-area .detail{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.metrics{display:grid;grid-template-columns:1.2fr 1fr 1.25fr 1.05fr;background:white;border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:6px;margin-bottom:18px}
+.metric{padding:16px 18px;min-width:0;border-right:1px solid var(--line)}
+.metric:last-child{border-right:0}
+.metric .label{font-size:12px}
+.value{font-size:26px;line-height:1.25;letter-spacing:-.65px;font-weight:650;margin:9px 0 7px;overflow-wrap:anywhere}
+.value.small{font-size:18px;line-height:1.4;letter-spacing:-.3px}
+#signal{font-size:25px}
+#updates{font-size:22px}
+.detail{font-size:12px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+.panel{background:#fff;border:1px solid var(--line);border-radius:6px;margin-top:16px;min-width:0}
+.heading{padding:15px 18px 12px;display:flex;justify-content:space-between;align-items:start;gap:18px}
+.heading .sub{margin-top:5px}
+.tag{color:var(--muted);font-size:11px;line-height:1.45;text-align:right;max-width:340px}
+.engine .heading{border-bottom:1px solid var(--line)}
+.pipeline{display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr}
+.stage{min-width:0;padding:15px 18px;border-right:1px solid var(--line);position:relative}
+.stage:last-child{border-right:0}
+.stage:not(:last-child)::after{content:'\2192';position:absolute;right:-8px;top:21px;background:#fff;color:#7f929d;line-height:16px;font-size:16px;z-index:1}
+.stage:first-child::after{content:'+'}
+.stage .value{font-size:27px;margin:8px 0 5px}
+.stage .value.small{font-size:21px}
+.stage .label{display:flex;align-items:center;gap:7px}
+.step{font:11px/1.3 Consolas,monospace;color:#81949d}
+.stage .detail{font-size:11px;line-height:1.6}
+.stage.supervisor{background:#f3f8f8}
+.stage.supervisor::after{background:#f3f8f8}
+.stage.supervisor .label{color:var(--teal)}
+.adaptation-notices{display:grid;gap:7px;padding:12px 18px;border-top:1px solid var(--line);background:#fafcfc}
+.adaptation-notices .notice{padding:5px 10px;font-size:12px;background:transparent}
+.observation-band{display:grid;grid-template-columns:1fr 1.1fr 1fr;background:#fff;border:1px solid var(--line);border-radius:6px;margin-top:16px}
+.observation-band article{padding:13px 18px;min-width:0;border-right:1px solid var(--line)}
+.observation-band article:last-child{border-right:0}
+.observation-band .value{font-size:19px;margin:5px 0}
+.control-body{padding:0 18px 15px}
+#manual-control{margin:8px 0 12px}
+#recovery{font-size:12px;background:#f7f8fa;border-color:#889ba7;color:var(--muted)}
+.note{font-size:11px;color:var(--muted);line-height:1.6;margin:9px 0 0}
+.field-meta{display:flex;gap:12px 26px;flex-wrap:wrap;padding:0 18px 12px}
+.field-meta .detail{margin:0;flex:1 1 360px}
+details{padding:0 18px;border-top:1px solid var(--line)}
+summary{padding:12px 0;cursor:pointer;font-size:12px;font-weight:600;color:var(--ink)}
+summary::marker{color:#617c89;font-size:11px}
+details[open]>summary{color:var(--teal)}
+.detail-body{padding:0 0 14px}
+.table-wrap{overflow:auto;max-width:100%;scrollbar-width:thin}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}
+th{background:#f0f4f6;color:#47606e;font-size:11px;font-weight:650;white-space:nowrap}
+th,td{padding:10px 12px;border-bottom:1px solid #e1e8eb}
+td{vertical-align:top;line-height:1.5;min-width:95px}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f8fafb}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.65 Consolas,"Cascadia Code",monospace;max-height:260px;overflow:auto;margin:0;padding:12px;background:#f3f6f7;border:1px solid #e0e7ea;border-radius:4px;color:#334c5b}
+.path{overflow-wrap:anywhere;font:11px/1.7 Consolas,monospace;color:var(--muted)}
+.evidence{padding:0 18px 16px}
+.evidence summary{padding-top:4px}
+.evidence details{border:0;padding:0}
+.evidence .path{margin:0 0 6px}
+.evidence .detail{margin:0 0 10px}
+footer{font-size:11px;line-height:1.6;color:var(--muted);margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.hidden{display:none!important}
+body:has(#feedback.error) #phase{color:var(--red)}
+@media(min-width:1600px){main{padding-top:28px}.metric{padding:19px 22px}.value{font-size:31px}#signal{font-size:29px}.stage{padding:18px 22px}.stage .detail{font-size:12px}}
+@media(max-width:1100px){main{padding:20px}.session-bar{align-items:flex-start}.session-meta{gap:10px}.metrics{grid-template-columns:1fr 1fr}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid var(--line)}.pipeline{grid-template-columns:1fr 1fr}.stage:nth-child(2){border-right:0}.stage:nth-child(-n+2){border-bottom:1px solid var(--line)}.stage:nth-child(2)::after{content:none}.header-state{max-width:240px}.observation-band{grid-template-columns:1fr 1fr}.observation-band article:last-child{grid-column:1/-1;border-top:1px solid var(--line)}.observation-band article:nth-child(2){border-right:0}}
+@media(max-width:640px){main{padding:16px 12px 24px}header{display:block;padding-bottom:12px}h1{font-size:24px}.header-state{text-align:left;max-width:none;margin-top:12px}.header-state .label{display:inline;margin-right:8px}.lock{display:inline}.status-area{grid-template-columns:1fr;gap:10px}.session-meta,.session-actions{gap:10px}.session-meta strong{padding-right:10px}.metrics{grid-template-columns:1fr 1fr}.metric{padding:13px 12px}.value,#signal{font-size:22px}#updates,.value.small{font-size:17px}.heading{display:block;padding:14px 14px 10px}.tag{text-align:left;max-width:none;display:block;margin-top:6px}.stage{padding:13px 12px}.stage .value,.stage .value.small{font-size:22px}.stage .detail{font-size:11px}.adaptation-notices{padding:10px 12px}.observation-band{grid-template-columns:1fr}.observation-band article{border-right:0;border-bottom:1px solid var(--line);padding:12px 14px}.observation-band article:last-child{border:0}.field-meta{padding:0 14px 10px;gap:7px}.control-body,.evidence{padding:0 14px 14px}details{padding:0 14px}td,th{padding:9px 10px}.profile{font-size:10px}}
+@media(max-width:360px){.metrics,.pipeline{grid-template-columns:1fr}.metric,.stage{border-right:0;border-bottom:1px solid var(--line)}.stage::after{display:none}}
+@media print{body{background:#fff}main{max-width:none;padding:0}.session-actions{display:none}.panel,.metrics,.observation-band{break-inside:avoid}pre{max-height:none}.table-wrap{overflow:visible}}
+</style></head><body><main>
+<header>
+ <div><div class="brand-line"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 14h3l3-7 4 11 3-7h3"/></svg></span><h1>Adaptive LoRa</h1><span id="catalog-label" class="profile" aria-label="Firmware profile">Profile identity checked</span></div><p class="sub">Real-Time Wireless Link Monitoring &amp; RL-Based Adaptation</p></div>
+ <div class="header-state"><div class="label">Portable transmitter / RX-only field station</div><div class="lock" id="mode">READ ONLY</div></div>
+</header>
+<div id="provenance" class="banner">Waiting for receiver…</div>
+<div class="toolbar session-bar" aria-label="Receiver connection and session controls">
+ <div class="session-meta"><strong id="phase"></strong><span id="port"></span><span id="elapsed"></span><span id="writes"></span></div>
+ <div class="session-actions"><button id="stop">Stop session</button><button id="connect" disabled>New read-only connection</button><a href="/csv" download="portable_observations.csv">Export CSV</a></div>
+</div>
+<div class="status-area">
+ <div><div class="label">Receiver status &amp; packet freshness</div><div id="feedback" class="notice" role="status">No readings yet</div></div>
+ <div><div class="label">Control readiness</div><p id="ready" class="detail"></p></div>
+</div>
+<section class="metrics" aria-label="Live wireless measurements">
+ <article class="metric"><div class="label">RSSI / SNR</div><div class="value" id="signal">—</div><div class="detail" id="packet"></div></article>
+ <article class="metric"><div class="label">Closed-window delivery</div><div class="value" id="delivery">—</div><div class="detail" id="counts"></div></article>
+ <article class="metric"><div class="label">LoRa configuration &amp; synchronization</div><div class="value small" id="config">Unknown</div><div class="detail" id="sync"></div></article>
+ <article class="metric"><div class="label">Online learning</div><div class="value" id="updates">0</div><div class="detail" id="learning"></div></article>
+</section>
+<section class="panel engine" aria-labelledby="engine-heading">
+ <div class="heading"><div><h2 id="engine-heading">Adaptive Decision Engine</h2><p class="sub">Proposal, independent review and verified hardware state</p></div><span class="tag">Independent supervisor always active</span></div>
+ <div class="pipeline">
+  <article class="stage"><div class="label"><span class="step" aria-hidden="true">01</span> RL proposal · not applied</div><div class="value" id="rl-proposal">—</div><div class="detail" id="rl-confidence"></div></article>
+  <article class="stage"><div class="label"><span class="step" aria-hidden="true">02</span> Independent rule advice</div><div class="value" id="rule-proposal">—</div><div class="detail" id="rule-reason"></div></article>
+  <article class="stage supervisor"><div class="label"><span class="step" aria-hidden="true">03</span> Safety Supervisor</div><div class="value small" id="safety-decision">HOLD</div><div class="detail" id="safety-reasons"></div></article>
+  <article class="stage"><div class="label"><span class="step" aria-hidden="true">04</span> Verified applied configuration</div><div class="value" id="actual-applied">—</div><div class="detail" id="verified-state"></div></article>
+ </div>
+ <div class="adaptation-notices" aria-label="Protective adaptation and efficiency recovery decisions"><div id="protective-status" class="notice hidden"></div><div id="recovery-status" class="notice hidden"></div></div>
+</section>
+<section class="observation-band" aria-label="Packet reception, modeled cost and GPS">
+ <article><div class="label">Receiver records</div><div class="value" id="records">0</div><div class="detail" id="boundaries"></div></article>
+ <article><div class="label">Modeled communication cost</div><div class="value" id="cost">—</div><div class="detail">60-byte payload airtime / estimated delivery. Not measured energy. RF scope excludes unqualified power settings.</div></article>
+ <article><div class="label">Transmitter GPS</div><div class="value small" id="gps">No received fix information</div><div class="detail" id="gps-note">No GPS fix is distinct from a lost radio link.</div></article>
+</section>
+<section class="panel" aria-labelledby="adaptation-heading">
+ <div class="heading"><div><h2 id="adaptation-heading">LoRa Configuration &amp; Adaptation</h2><p class="sub" id="physical-dimensions">Awaiting firmware profile</p></div><span class="tag" id="field-counts">Awaiting observations</span></div>
+ <div class="field-meta"><p class="detail" id="commission-state">No commissioning operation</p><p class="detail" id="lease"></p></div>
+ <div class="control-body"><div class="toolbar" id="manual-control"><label class="label" for="target">Approved target</label><select id="target"></select><button id="switch" disabled>Send one approved change</button></div><p id="recovery" class="notice"></p><p class="note">A switch is verified only after firmware SYNCED plus three distinct stable target packets with matching transaction, peer and PHY register readback. Automatic decisions require explicit startup authorization.</p></div>
+ <details><summary>Configuration eligibility &amp; functional verification</summary><div class="detail-body"><div class="table-wrap" tabindex="0" role="region" aria-label="Configuration eligibility table"><table><thead><tr><th>ID / PHY</th><th>Functional / commissioning</th><th id="scope-column">RF scope</th><th>Selectable / reliability</th><th>RL rank / observations</th><th>Estimated airtime</th><th>Blocking reasons</th></tr></thead><tbody id="operating16"></tbody></table></div></div></details>
+ <details><summary>Commissioning progress and switch timing</summary><div class="detail-body"><pre id="commission-detail"></pre></div></details>
+</section>
+<section class="panel" aria-labelledby="diagnostics-heading">
+ <div class="heading"><div><h2 id="diagnostics-heading">Technical Diagnostics</h2><p class="sub">Catalog: <strong id="catalog-count">loading</strong> · Firmware eligible: <strong id="firmware-count">loading</strong> · Functionally tested: <strong id="functional">loading</strong> · <span id="scope-label">Operating scope</span>: <strong id="qualified">none</strong></p></div><span class="tag">Recorded evidence &amp; model details</span></div>
+ <details><summary>Model ranking &amp; decision inputs</summary><div class="detail-body"><div class="label">Learner recommendation</div><div class="value small" id="recommended">—</div><div class="detail" id="decision"></div><p class="note" id="hybrid-features"></p><div class="table-wrap" tabindex="0" role="region" aria-label="Model ranking table"><table><thead><tr><th>Rank / ID</th><th>Posterior mean</th><th>Wilson interval</th><th>Observations</th><th>Utility / uncertainty</th><th>RF-output × airtime proxy</th><th>Supported / proposal scope</th></tr></thead><tbody id="hybrid-ranking"></tbody></table></div></div></details>
+ <details><summary>Active configuration catalog &amp; reliability evidence</summary><div class="detail-body"><h2 id="catalog-title">Active configuration catalog</h2><p class="detail" id="gates"></p><div class="table-wrap" tabindex="0" role="region" aria-label="Active configuration catalog"><table><thead><tr><th>ID / PHY</th><th>Operating restriction</th><th>Received / attempts</th><th>Windows / sessions</th><th>PDR / Wilson 95%</th><th>Reliability support</th><th>Cost proxy</th></tr></thead><tbody id="catalog"></tbody></table></div><p class="note">All actions remain represented. Conditional software eligibility does not establish RF compliance or hardware authorization. Statistical support is additional.</p></div></details>
+ <details><summary>Recorded configuration comparison</summary><div class="detail-body"><p class="detail">Descriptive observations across recorded contexts. This is not proof of improvement or a controlled baseline comparison.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Recorded configuration comparison"><table><thead><tr><th>Config</th><th>Windows</th><th>Received / inferred attempts</th></tr></thead><tbody id="comparison"></tbody></table></div></div></details>
+ <details id="demo-panel" class="hidden"><summary>SYNTHETIC demonstration steps — no hardware operations</summary><div class="detail-body"><pre id="demo-steps"></pre></div></details>
+</section>
+<section class="panel"><div class="heading"><h2>Session Evidence</h2><span class="tag">Original event text retained</span></div><div class="evidence"><p class="path" id="folder"></p><p class="detail" id="accounting"></p><details open><summary>Recent decisions and errors</summary><pre id="events"></pre></details></div></section>
+<footer>Exploratory hardware evidence only in live mode. Complete counter-anchored windows train the original learner; serial gaps, boot changes, switch intervals and unobserved tails are excluded. No independent TX serial completion stream is available in portable mode. Correlation and nonstationarity limit the interpretation of confidence intervals.</footer>
+</main>
+<script>
+(()=>{'use strict';const $=id=>document.getElementById(id),token='__SESSION_TOKEN__';let last,loading=false;
+const pct=v=>v==null?'—':(v*100).toFixed(1)+'%',num=(v,d=1)=>v==null?'—':Number(v).toFixed(d);
+function rows(id,values){$(id).replaceChildren();for(const row of values){const tr=document.createElement('tr');for(const v of row){const td=document.createElement('td');td.textContent=v;tr.append(td);}$(id).append(tr);}}
+async function refresh(){if(loading)return;loading=true;try{const r=await fetch('/state',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const s=await r.json();last=s;const l=s.latest,f=l?.frame,rec=s.recommendation;const demo8=s.profile==='PORTABLE_V2_DEMO8';
+$('provenance').textContent=s.synthetic?'OFFLINE SAMPLE — synthetic records, isolated model, no hardware verification.':demo8?'LIVE DEMO8 OBSERVATIONS — functional verification is not regulatory certification.':'LIVE PORTABLE OBSERVATIONS — operating and equipment requirements remain separate from functional verification.';$('provenance').classList.toggle('sample',s.synthetic);
+$('phase').textContent=s.phase;$('port').textContent=`RX ${s.port||'none (sample)'} · 115200 8N1`;$('elapsed').textContent=`${num(s.elapsed,0)} / ${s.limit} s`;$('writes').textContent=`Serial write attempts: ${s.serial_writes}`;$('mode').textContent=s.controls?(s.automatic?'APPROVED BOUNDED POLICY CONTROL':'APPROVED SUPERVISED CONTROL'):'READ ONLY';
+const statusNote=s.status?`RX STATUS received: ${s.status.armed?'ARMED':'DISARMED'} · config #${s.status.config} · boot ${s.status.rx_boot} · serial sequence ${s.status.serial_seq}. Waiting for DATA; no RF packet or PHY readback has been received.`:`Waiting for ${s.profile||'PORTABLE_V2'} RX status. No STATUS query is sent.`;
+const startupNote=s.startup?.active&&!s.status?`READ-ONLY STARTUP: ${Math.ceil(s.startup.remaining_seconds)} seconds remaining. Press/release RX EN once with BOOT released; keep USB connected. Diagnostic bytes: ${s.startup.invalid_bytes}. No serial commands are sent.`:null;
+$('feedback').textContent=s.error||startupNote||(l?(s.synthetic?'Offline packet timestamps; no live packet-age measurement':`${num(Date.now()/1000-l.timestamp)} seconds since received packet`):statusNote);$('feedback').classList.toggle('error',!!s.error);
+$('signal').textContent=l?`${l.rssi_dbm} dBm / ${num(l.snr_db)} dB`:'—';$('packet').textContent=f?`Packet ${f.seq} · TX activation ${f.boot} · epoch ${f.epoch} · counter ${f.count}`:'No DATA received';
+$('gps').textContent=f?(f.gps_valid?`${num(f.latitude,6)}, ${num(f.longitude,6)}`:'No GPS fix'):'No data';$('gps-note').textContent=f?`${f.satellites} satellites reported. ${f.gps_valid?'Fresh fix supplied by TX.':'Radio packet arrived; GPS position unavailable.'}`:'No GPS fix is distinct from radio failure.';
+$('delivery').textContent=pct(s.pdr);$('counts').textContent=`${s.matched_in_closed_windows} / ${s.inferred_attempts} counter-anchored attempts; ${s.inferred_missing} estimated missing. Wilson [${pct(s.wilson[0])}, ${pct(s.wilson[1])}]`;
+const applied=s.verified_applied_config??(s.switch?.state==='VERIFYING'?null:f?.config);const c=applied?s.catalog.find(c=>c.config===applied):null;$('config').textContent=c?`#${c.config} · SF${c.sf} / ${c.bandwidth_khz} kHz / 4/${c.coding_rate_denominator} / ${c.tx_power_dbm} dBm`:(s.status?`#${s.status.config} · RX STATUS only`:'Unknown');$('sync').textContent=s.switch?`${s.switch.state} / target #${s.switch.target} / ${s.switch.packets.length}/3 verifier packets / ${s.set_commands_sent??0} complete SET writes / ${s.switch.post_verification_packets??0} packets since verification`: `RX status #${s.status?.config??'unknown'} · ${l?.phy_ok?'Register readback matches':'No verified PHY report'}`;
+$('recommended').textContent=rec.selected==null?'Withheld':'#'+rec.selected;$('decision').textContent=rec.reason+' · '+rec.label;$('updates').textContent=`${s.updates} session updates`;$('learning').textContent=`${s.persistent_updates} persisted · ${s.windows} closed windows · ${rec.context}. `+(s.learning_progress?`Open window: ${s.learning_progress.counter_steps}/10 counter steps; awaiting closing counter ${s.learning_progress.closing_counter}. Open observations are not trained yet.`:s.phase==='CLOSED'?'Session closed; unobserved tail excluded.':'Waiting for a stable packet anchor. First update needs an anchor plus 10 counter steps.');
+$('cost').textContent=c&&s.pdr?num(c.airtime_60_bytes_ms/s.pdr)+' ms':'—';$('records').textContent=s.received_records;$('boundaries').textContent=`${s.duplicates} duplicates · ${s.censored.length} recent censored intervals; open tails are unknown.`;
+$('ready').textContent=s.ready_reason||(demo8?'Engineering checks passed for this bounded session':'Ready within this session’s explicit RF scope');$('switch').disabled=!!s.ready_reason||s.synthetic;$('stop').disabled=!['CONNECTED','OPENING'].includes(s.phase);$('connect').disabled=!s.can_reconnect||s.synthetic;$('recovery').textContent=s.recovery;
+const old=$('target').value;$('target').replaceChildren();for(const id of s.allowed){const o=document.createElement('option');o.value=id;o.textContent='#'+id;$('target').append(o);}if(s.allowed.includes(Number(old)))$('target').value=old;
+$('catalog-count').textContent=s.catalog.length;$('catalog-title').textContent=s.profile==='PORTABLE_V2_DEMO8'?'DEMO8 IDs (independent of FULL72)':'Original 72 configuration IDs';$('catalog-label').textContent=s.profile||'Unknown profile';$('manual-control').classList.toggle('hidden',s.profile==='PORTABLE_V2_DEMO8');const h=s.hybrid;if(h){const p=h.rl,d=h.supervisor;$('recommended').textContent=p.selected==null?'Withheld':'#'+p.selected;$('decision').textContent=p.mode+' / '+p.reason;$('scope-label').textContent=demo8?'Verified for selection':'Operating scope';const ids=demo8?h.functionally_tested:h.rf_qualified;$('qualified').textContent=ids.length?ids.map(x=>'#'+x).join(', '):demo8?'Awaiting functional observations':'none — qualification pending';$('rl-proposal').textContent=p.selected==null?'Withheld':'#'+p.selected;$('rl-confidence').textContent=p.mode+' · '+p.reason+' · '+(p.confidence?`Wilson [${pct(p.confidence.lower)}, ${pct(p.confidence.upper)}], ${p.confidence.attempts} attempts / ${p.confidence.sessions} sessions`:'no scoped candidate');$('rule-proposal').textContent='#'+h.rule.selected;$('rule-reason').textContent=h.rule.mode+' · '+h.rule.reason;$('safety-decision').textContent=d.decision+(d.target==null?'':' → #'+d.target);$('safety-reasons').textContent=d.reasons.join('; ');$('actual-applied').textContent=h.actual_config==null?'Unknown':'#'+h.actual_config;$('verified-state').textContent=h.switch_verification;$('hybrid-features').textContent=`Pre-decision measurements: smoothed RSSI ${num(p.features.rssi_dbm)} dBm, SNR ${num(p.features.snr_db)} dB, heuristic margin ${num(p.features.snr_margin_db)} dB, trend ${num(p.features.snr_trend_db)} dB. GPS ${p.features.gps_valid===true?'fix valid':p.features.gps_valid===false?'no fix':'unknown'}. No rejected action becomes a training outcome.`;rows('hybrid-ranking',p.ranking.map((r,i)=>[`${i+1} / #${r.config}`,pct(r.posterior_mean_pdr),`[${pct(r.lower)}, ${pct(r.upper)}]`,`${r.attempts} attempts / ${r.sessions} sessions`,`${num(r.utility_estimate,3)} / ${num(r.uncertainty_bonus,3)}`,num(r.estimated_rf_output_airtime_proxy)+' relative units',`${r.statistically_supported?'evidence-backed':'undertrained'} / ${r.selection_scope?'in proposal scope':'outside proposal scope'}`]));}
+const protection=h?.protective, previousProtection=h?.last_protective_decision;
+const recovery=h?.recovery, previousRecovery=h?.last_recovery_decision;
+$('recovery-status').classList.toggle('hidden',!demo8||!recovery);
+if(demo8&&recovery){const q=recovery.active?recovery:previousRecovery;
+ $('recovery-status').textContent=q?`EFFICIENCY_LINK_RECOVERY: ${q.decision} ${q.target==null?'':'to #'+q.target}. ${q.count}/5 strong observations over ${num(q.span_seconds,1)} s; rolling ${q.received}/${q.attempts} attempts. ${q.projection?`Projected target margin ${num(q.projection.projected_margin_db)} dB / RSSI ${num(q.projection.projected_rssi_dbm)} dBm (heuristic).`:''} Decision ${new Date(q.evaluated_utc*1000).toLocaleTimeString()}. ${q.reason}; ${(q.reasons||[]).join('; ')}. Authorization is not a verified physical switch; see synchronization above.${recovery.active?'':` Current recovery evidence: ${recovery.reason}, ${recovery.count}/5.`}`:`Efficiency recovery: ${recovery.count}/5 strong observations; rolling ${recovery.received}/${recovery.attempts} attempts. ${recovery.reason}. ${(recovery.reasons||[]).join('; ')}`;
+}
+$('protective-status').classList.toggle('hidden',!demo8||!protection);
+if(demo8&&protection){const q=protection.active?{...protection,reasons:h.supervisor.reasons}:previousProtection;
+ $('protective-status').textContent=q?`Protective link adaptation: ${q.decision}${q.target==null?'':' to #'+q.target}. ${q.reason}; ${q.count} real observations over ${num(q.span_seconds,1)} s. Decision ${new Date(q.evaluated_utc*1000).toLocaleTimeString()}. ${(q.reasons||[]).join('; ')}. ${protection.active?'Current evidence.':'Last protective decision; check synchronization above for physical completion.'}`:`Protection watching each valid DATA packet: three consecutive weak packets or repeated counter gaps. Normal RL observation timing remains active.`;
+}
+$('demo-panel').classList.toggle('hidden',!s.offline_demo);if(s.offline_demo)$('demo-steps').textContent=JSON.stringify(s.offline_demo.steps,null,2);
+const op=s.operating;if(op){$('firmware-count').textContent=op.envelope_count;$('physical-dimensions').textContent=op.physical_dimensions;$('functional').textContent=op.functionally_tested.map(i=>'#'+i).join(', ')||'none';$('scope-column').textContent=demo8?'Firmware support':'RF scope';$('field-counts').textContent=demo8?`${op.envelope_count} firmware / ${op.functionally_tested.length} functional / ${op.selectable.length} selectable`:`${op.envelope_count} firmware / ${op.functionally_tested.length} functional / ${op.rf_qualified.length} in scope / ${op.selectable.length} selectable`;$('lease').textContent=`Session remaining: ${num(op.lease_remaining,0)} s. TX has its own ${num((op.tx_lease_seconds??1800)/60,0)}-minute local lease; stop TX locally at test end.`;$('commission-state').textContent=op.commissioning?op.commissioning.message:'Normal monitoring / policy mode. Every command remains independently supervised.';rows('operating16',op.rows.map(r=>[`#${r.config} · SF${r.sf}/${r.bandwidth_khz}/4:${r.cr}/${r.power_dbm}dBm`,`${r.functionally_tested?'Tested':'Pending'} / ${r.commissioning_result}`,demo8?(r.firmware_compatible?'Supported':'Blocked'):(r.rf_qualified?'Allowed by session basis':'Blocked'),`${r.selectable?'Eligible for evaluation':'Blocked'} / ${r.statistically_supported?'Supported':'Undertrained'}`,`${r.rank} / ${r.received}/${r.attempts}`,`${num(r.airtime_ms)} ms/pkt; ${r.cost_ms==null?'delivery estimate withheld':num(r.cost_ms)+' ms/delivery'}`,r.reasons.join('; ')]));$('commission-detail').textContent=JSON.stringify({commissioning:op.commissioning,switches:op.observed_switches},null,2);}
+$('gates').textContent=`Target ${pct(s.parameters.target)} · ${s.parameters.min_attempts} attempts · ${s.parameters.min_windows} windows · ${s.parameters.min_sessions} sessions per context/action`;
+rows('catalog',s.catalog.map(c=>{const r=rec.candidates.find(r=>r.config===c.config);return [`#${c.config} · SF${c.sf}/${c.bandwidth_khz}/4:${c.coding_rate_denominator}/${c.tx_power_dbm}dBm`,demo8?'Firmware supported; requires functional verification':c.restriction,`${r.received}/${r.attempts}`,`${r.windows}/${r.sessions}`,`${pct(r.pdr)} / [${pct(r.lower)}, ${pct(r.upper)}]`,r.eligible?'Supported in current context':'Not established',r.cost==null?'—':num(r.cost)+' ms'];}));
+rows('comparison',s.comparison.map(c=>['#'+c.config,c.windows,`${c.received}/${c.attempts}`]));$('folder').textContent=s.folder;$('accounting').textContent=s.accounting;$('events').textContent=s.events.map(e=>JSON.stringify(e)).join('\n');
+}catch(e){$('feedback').textContent='Dashboard error: '+e.message;}finally{loading=false;}}
+async function post(path,body={}){try{const r=await fetch(path,{method:'POST',headers:{'X-Session-Token':token,'Content-Type':'application/json'},body:JSON.stringify(body)});const s=await r.json();$('feedback').textContent=s.message;}catch(e){$('feedback').textContent=e.message;}refresh();}
+$('stop').onclick=()=>post('/stop');$('switch').onclick=()=>{const target=Number($('target').value);if(confirm(`Send one separately approved physical change to #${target}? This transmits bounded RF control messages and requires the stated RF conditions.`))post('/switch',{target});};
+$('connect').onclick=()=>{if(confirm(`Authorize ONE new read-only ${last.port} session for ${last.limit} seconds at 115200 8N1? Opening may reset. Controls will be disabled. No automatic reconnect.`))post('/connect',{confirm:'ONE_READ_ONLY_SESSION'});};refresh();setInterval(refresh,1000);
+})();
+</script></body></html>

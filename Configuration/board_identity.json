@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "confirmed_date": "2026-10-16",
+  "status": "verified by receiver-only USB disconnect/reconnect, matching Windows metadata, and latest user acknowledgment",
+  "roles": {
+    "RX": {
+      "port": "COM3",
+      "physical_description": "receiver without GPS",
+      "usb_identity": {
+        "vid": 4292,
+        "pid": 60000,
+        "serial_number": "0001",
+        "location": "1-2.1.2"
+      },
+      "expected_mac": "8c94df58e7f4"
+    },
+    "TX": {
+      "port": "COM11",
+      "physical_description": "transmitter with GPS",
+      "usb_identity": {
+        "vid": 4292,
+        "pid": 60000,
+        "serial_number": "",
+        "location": "1-1"
+      },
+      "expected_mac": "781c3cb79e90"
+    }
+  },
+  "mac_evidence": "October 4 port/MAC logs and USB metadata; expected chip identities, to be checked afresh before RAM-helper upload. Historical firmware role names are superseded.",
+  "com12": "non-present Windows device entry; not the current transmitter port",
+  "hardware_authorization": false,
+  "verification_evidence": {
+    "before.json": "2743924cf799dde027c6224f335532c85d18e0610c3888a375fc1e4e7511c23d",
+    "disconnected.json": "c5e81fac51e9dace0784b0a72926a8e1a97915863dc2923c8f2b37752198dfa7",
+    "reconnected.json": "9bfe14ed70eaf0eb134878c2a9bc54b5503ebe86d42b719403f46ccac1ec6108"
+  },
+  "verification_directory": "Results/Final/USB_Identification_20261016_01",
+  "current_chip_mac_read": false,
+  "prior_role_assumptions": "Superseded; physical device identity verified, firmware version and bootloader state still need separately authorized checks"
+}

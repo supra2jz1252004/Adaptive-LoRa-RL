@@ -1,0 +1,30 @@
+{
+  "dashboard_version": "0.8a.0",
+  "configuration_schema": "8A.0",
+  "event_schema": "8A.0",
+  "window_size": 10,
+  "seed": 8100,
+  "observed_mock_configuration": 1,
+  "schedule": [
+    "STRONG",
+    "STRONG",
+    "STRONG",
+    "MODERATE",
+    "MODERATE",
+    "MODERATE",
+    "WEAK",
+    "WEAK",
+    "WEAK",
+    "OUTAGE",
+    "OUTAGE",
+    "OUTAGE",
+    "RECOVERY",
+    "RECOVERY",
+    "RECOVERY"
+  ],
+  "playback_interval_seconds": 1.2,
+  "bind": "127.0.0.1",
+  "default_port": 8768,
+  "radio_control": false,
+  "training": false
+}

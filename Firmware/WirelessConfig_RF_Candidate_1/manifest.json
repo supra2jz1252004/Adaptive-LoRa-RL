@@ -1,0 +1,220 @@
+{
+  "profile": "RF433920_V1",
+  "regulatory_compliance_verified": false,
+  "hardware_access": false,
+  "fqbn": "esp32:esp32:esp32:FlashSize=4M,PartitionScheme=default",
+  "arduino_cli": "1.5.1",
+  "esp32_core": "3.3.11",
+  "LoRa": "0.8.0 (installed, unchanged)",
+  "TinyGPSPlus": "1.0.3",
+  "original_sha256": {
+    "Firmware\\Known_Working_20261016\\TX\\Transmitter_WirelessConfig\\Transmitter_WirelessConfig.ino": "46b0a945e3d3209ca20c80c5be0e73f2f9d00557d8ec4e3a4d62ec6c41266ab9",
+    "Firmware\\Known_Working_20261016\\RX\\Receiver_WirelessConfig\\Receiver_WirelessConfig.ino": "1f5942edf2b69e4ea98f5dcec8059ee83964509ec93e12a50f97fe73d5561a30"
+  },
+  "source_sha256": {
+    "RX\\Receiver_RF_Candidate\\CandidateRadio.h": "20631d4c086771e9041d21bd203caca928bfe22deb6d4ce63505013ce99fb27b",
+    "RX\\Receiver_RF_Candidate\\Receiver_RF_Candidate.ino": "1fdaa4f6f21b572d240ff8892c992acf028ad4ab54ea6fdac12f914afd2d67d6",
+    "TX\\Transmitter_RF_Candidate\\CandidateRadio.h": "20631d4c086771e9041d21bd203caca928bfe22deb6d4ce63505013ce99fb27b",
+    "TX\\Transmitter_RF_Candidate\\Transmitter_RF_Candidate.ino": "93fe72c32a7a86d01063027e018bd6f0772e00a2b1736a64dc71032629514322"
+  },
+  "host_sha256": {
+    "Application/Final/candidate_serial.py": "cb8910cc7cec31bbb663b0effb68e2fc485f8c6eb5b05c19490398bf157fd995",
+    "Application/Final/legacy_live.py": "7200af52b4c17937327955043940722e54bc27573b6f983bba07e554dfce8e6d",
+    "Application/Final/legacy_switch.py": "2588002238760a3528214c3eff252459c070156c9ced1d47b6c1de13e5c26a7c",
+    "Application/Final/static/legacy_live.html": "6614caf98e8bc41b35c6376cae1680b236c5749f61dbdce0d4108404f95c9712",
+    "Application/Final/legacy_adapter.py": "fc7c552cf14c7210d687264b720fe72b8d972f8e7b95e4ffee49f01cc0d925e1",
+    "Application/Final/learning.py": "c6109632267cd8adcb6c2f4338d4e66eff57889109527192d35e0f5219a7b38a",
+    "Application/Final/store.py": "2c557ca9ab82f82840634b4d3b07880dd8546e487e82802c4a1aa30a84694e35",
+    "Configuration/final_settings.json": "a6a3a02ded7c19cb9f65db536c4a96184fc8682b505ed78ffd0f287a5c29ef83"
+  },
+  "builds": [
+    {
+      "role": "TX",
+      "command": [
+        "C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe",
+        "compile",
+        "--config-file",
+        "C:\\Users\\Supratim Das\\.arduinoIDE\\arduino-cli.yaml",
+        "--fqbn",
+        "esp32:esp32:esp32:FlashSize=4M,PartitionScheme=default",
+        "--warnings",
+        "all",
+        "--build-path",
+        "C:\\Users\\Supratim Das\\OneDrive\\Desktop\\Adaptive-LoRa-Project\\Firmware\\WirelessConfig_RF_Candidate_1\\Builds\\TX",
+        "C:\\Users\\Supratim Das\\OneDrive\\Desktop\\Adaptive-LoRa-Project\\Firmware\\WirelessConfig_RF_Candidate_1\\TX\\Transmitter_RF_Candidate"
+      ],
+      "returncode": 0,
+      "binaries": {
+        "boot_app0.bin": {
+          "bytes": 8192,
+          "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+        },
+        "Transmitter_RF_Candidate.ino.bin": {
+          "bytes": 293424,
+          "sha256": "c550bbcf810212900da077a44859254ce16d73743f8042af10ebe20ebb9c1bf4"
+        },
+        "Transmitter_RF_Candidate.ino.bootloader.bin": {
+          "bytes": 24992,
+          "sha256": "427f96e10c620c4f062dab15da54fc45494d897e8397ae6f3aecc98c42d7e379"
+        },
+        "Transmitter_RF_Candidate.ino.merged.bin": {
+          "bytes": 4194304,
+          "sha256": "f2f6e685adbe5a1faf9c15a579f3f1985063fc6486d4ff6b4e2dc038537f9c03"
+        },
+        "Transmitter_RF_Candidate.ino.partitions.bin": {
+          "bytes": 3072,
+          "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+        }
+      },
+      "partitions": [
+        {
+          "label": "nvs",
+          "type": 1,
+          "subtype": 2,
+          "offset": "0x9000",
+          "size": 20480
+        },
+        {
+          "label": "otadata",
+          "type": 1,
+          "subtype": 0,
+          "offset": "0xe000",
+          "size": 8192
+        },
+        {
+          "label": "app0",
+          "type": 0,
+          "subtype": 16,
+          "offset": "0x10000",
+          "size": 1310720
+        },
+        {
+          "label": "app1",
+          "type": 0,
+          "subtype": 17,
+          "offset": "0x150000",
+          "size": 1310720
+        },
+        {
+          "label": "spiffs",
+          "type": 1,
+          "subtype": 130,
+          "offset": "0x290000",
+          "size": 1441792
+        },
+        {
+          "label": "coredump",
+          "type": 1,
+          "subtype": 3,
+          "offset": "0x3f0000",
+          "size": 65536
+        }
+      ]
+    },
+    {
+      "role": "RX",
+      "command": [
+        "C:\\Program Files\\Arduino IDE\\resources\\app\\lib\\backend\\resources\\arduino-cli.exe",
+        "compile",
+        "--config-file",
+        "C:\\Users\\Supratim Das\\.arduinoIDE\\arduino-cli.yaml",
+        "--fqbn",
+        "esp32:esp32:esp32:FlashSize=4M,PartitionScheme=default",
+        "--warnings",
+        "all",
+        "--build-path",
+        "C:\\Users\\Supratim Das\\OneDrive\\Desktop\\Adaptive-LoRa-Project\\Firmware\\WirelessConfig_RF_Candidate_1\\Builds\\RX",
+        "C:\\Users\\Supratim Das\\OneDrive\\Desktop\\Adaptive-LoRa-Project\\Firmware\\WirelessConfig_RF_Candidate_1\\RX\\Receiver_RF_Candidate"
+      ],
+      "returncode": 0,
+      "binaries": {
+        "boot_app0.bin": {
+          "bytes": 8192,
+          "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+        },
+        "Receiver_RF_Candidate.ino.bin": {
+          "bytes": 290800,
+          "sha256": "b43cca66f5d935472aeaec5e396ce05b02f8912b1c07b1f2d717adb1e1045973"
+        },
+        "Receiver_RF_Candidate.ino.bootloader.bin": {
+          "bytes": 24992,
+          "sha256": "427f96e10c620c4f062dab15da54fc45494d897e8397ae6f3aecc98c42d7e379"
+        },
+        "Receiver_RF_Candidate.ino.merged.bin": {
+          "bytes": 4194304,
+          "sha256": "2f9b02881d3935ba0b1f778cf1902e02de2c9bb81f1c952add6977513e44c088"
+        },
+        "Receiver_RF_Candidate.ino.partitions.bin": {
+          "bytes": 3072,
+          "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+        }
+      },
+      "partitions": [
+        {
+          "label": "nvs",
+          "type": 1,
+          "subtype": 2,
+          "offset": "0x9000",
+          "size": 20480
+        },
+        {
+          "label": "otadata",
+          "type": 1,
+          "subtype": 0,
+          "offset": "0xe000",
+          "size": 8192
+        },
+        {
+          "label": "app0",
+          "type": 0,
+          "subtype": 16,
+          "offset": "0x10000",
+          "size": 1310720
+        },
+        {
+          "label": "app1",
+          "type": 0,
+          "subtype": 17,
+          "offset": "0x150000",
+          "size": 1310720
+        },
+        {
+          "label": "spiffs",
+          "type": 1,
+          "subtype": 130,
+          "offset": "0x290000",
+          "size": 1441792
+        },
+        {
+          "label": "coredump",
+          "type": 1,
+          "subtype": 3,
+          "offset": "0x3f0000",
+          "size": 65536
+        }
+      ]
+    }
+  ],
+  "flash_compatibility": "Compiled 4MiB default OTA map only; neither physical flash layout was read or verified",
+  "rf_budget": "5% refill, empty at boot, 1500ms cap; reserves full watchdog including all control frames",
+  "rf_conditions": "ERP <=9dBm engineering target requires verified antenna <=2.15dBi, output error <=2dB, total feed attenuation >=3dB; not measured",
+  "boot": "DISARMED; explicit per-board ARM with 30..1800 second lease required",
+  "installed_lora_sha256": {
+    "src\\LoRa.cpp": "476fe50d9ed45921def07a2c9268692bd42e272f9522b966a2d70114c10566de",
+    "src\\LoRa.h": "7ffa96b411079672ab2609f4bd3d9ce6fb7c8c283d2d490c019c739fa1b40cd9",
+    "library.properties": "5781a3ff56f4f61854c9a04ad9083090c32dc59382a1e836efd31c2e7b4bbdb9"
+  },
+  "verification": {
+    "python_tests_passed": 74,
+    "native_sketch_tests_passed": 22,
+    "offline_launcher": "Runtime\\LegacyLive\\samples\\sessions\\legacy-20261017T154535-0ee1a5ec7448",
+    "offline_updates": 11,
+    "hardware_test_performed": false,
+    "original_physical_store_counts": {
+      "experiences": 4,
+      "updates": 4
+    },
+    "js_syntax_passed": true,
+    "originals_and_learner_sha256_verified": true
+  }
+}

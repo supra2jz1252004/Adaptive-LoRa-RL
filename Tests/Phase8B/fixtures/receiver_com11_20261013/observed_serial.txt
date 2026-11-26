@@ -1,0 +1,1680 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+====================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRA====
+Packet ID: 1283
+
+--- TRANSMITTER DATA ---
+Spreading Factor: SF7
+Bandwidth: 125 kHz
+Coding Rate: 4/5
+TX Power: 10 dBm
+
+--- GPS DATA ---
+GPS Status: NO FIX
+Latitude: N/A
+Longitude: N/A
+Satellites: 0
+
+--- RECEIVER DATA ---
+RSSI: -50 dBm
+SNR: 9.50 dB
+====================================
+DATA,1283,7,125,5,10,0,NA,NA,0,-50,9.50
+
+====================================
+Packet ID: 1284
+
+--- TRANSMITTER DATA ---
+Spreading Factor: SF7
+Bandwidth: 125 kHz
+Coding Rate: 4/5
+TX Power: 10 dBm
+
+--- GPS DATA ---
+GPS Status: NO FIX
+Latitude: N/A
+Longitude: N/A
+Satellites: 0
+
+--- RECEIVER DATA ---
+RSSI: -50 dBm
+SNR: 9.75 dB
+====================================
+DATA,1284,7,125,5,10,0,NA,NA,0,-50,9.75
+
+====================================
+Packet ID: 1285
+
+--- TRANSMITTER DATA ---
+Spreading Factor: SF7
+Bandwidth: 125 kHz
+Coding Rate: 4/5
+TX Power: 10 dBm
+
+--- GPS DATA ---
+GPS Status: NO FIX
+Latitude: N/A
+Longitude: N/A
+Satellites: 0
+
+--- RECEIVER DATA ---
+RSSI: -49 dBm
+SNR: 10.25 dB
+====================================
+DATA,1285,7,125,5,10,0,NA,NA,0,-49,10.25
+
+====================================
+Packet ID: 1286
+
+--- TRANSMITTER DATA ---
+Spreading Factor: SF7
+Bandwidth: 125 kHz
+Coding Rate: 4/5
+TX Power: 10 dBm
+
+--- GPS DATA ---
+GPS Status: NO FIX
+Latitude: N/A
+Longitude: N/A
+Satellites: 0
+
+--- RECEIVER DATA ---
+RSSI: -49 dBm
+SNR: 9.75 dB
+====================================
+DATA,1286,7,125,5,10,0,NA,NA,0,-49,9.75
+
+====================================
+Packet ID: 1287
+
+--- TRANSMITTER DATA ---
+Spreading Factor: SF7
+Bandwidth: 125 kHz
+Coding Rate: 4/5
+TX Power: 10 dBm
+
+--- GPS DATA ---
+GPS Status: NO FIX
+Latitude: N/A
+Longitude: N/A
+Satellites: 0
+
+--- RECEIVER DATA ---
+RSSI: -50 dBm
+SNR: 9.75 dB
+====================================
+DATA,1287,7,125,5,10,0,NA,NA,0,-50,9.75
+
+====================================
+Packet ID: 1288
+
+--- TRANSMITTER DATA ---
+Spreading Factor: SF7
+Bandwidth: 125 kHz
+Coding Rate: 4/5
+TX Power: 10 dBm
+
+--- GPS DATA ---
+GPS Status: NO FIX
+Latitude: N/A
+Longitude: N/A
+Satellites: 0
+
+--- RECEIVER DATA ---
+RSSI: -49 dBm
+SNR: 10.00 dB
+====================================
+DATA,1288,7,125,5,10,0,NA,NA,0,-49,10.00
+
+====================================
+Packet ID: 1289
+
+--- TRANSMITTER DATA ---
+Spreading Factor: SF7
+Bandwidth: 125 kHz
+Coding Rate: 4/5
+TX Power: 10 dBm
+
+--- GPS DATA ---
+GPS Status: NO FIX
+Latitude: N/A
+Longitude: N/A
+Satellites: 0
+
+--- RECEIVER DATA ---
+RSSI: -50 dBm
+SNR: 9.75 dB
+====================================
+DATA,1289,7,125,5,10,0,NA,NA,0,-50,9.75
+
+====================================
+Packet ID: 1290
+
+--- TRANSMITTER DATA ---
+Spreading Factor: SF7
+Bandwidth: 125 kHz
+Coding Rate: 4/5
+TX Power: 10 dBm
+
+--- GPS DATA ---
+GPS Status: NO FIX
+Latitude: N/A
+Longitude: N/A
+Satellites: 0
+
+--- RECEIVER DATA ---
+RSSI: -50 dBm
+SNR: 10.00 dB
+====================================
+DATA,1290,7,125,5,10,0,NA,NA,0,-50,10.00
+
+====================================
+Packet ID: 1291
+
+--- TRANSMITTER DATA ---
+Spreading Factor: SF7
+Bandwidth: 125 kHz
+Coding Rate: 4/5
+TX Power: 10 dBm
+
+--- GPS DATA ---
+GPS Status: NO FIX
+Latitude: N/A
+Longitude: N/A
+Satellites: 0
+
+--- RECEIVER DATA ---
+RSSI: -49 dBm
+SNR: 9.75 dB
+====================================
+DATA,1291,7,125,5,10,0,NA,NA,0,-49,9.75
+
+====================================
+Packet ID: 1292
+
+--- TRANSMITTER DATA ---
+Spreading Factor: SF7
+Bandwidth: 125 kHz
+Coding Rate: 4/5
+TX Power: 10 dBm
+
+--- GPS DATA ---
+GPS Status: NO FIX
+Latitude: N/A
+Longitude: N/A
+Satellites: 0
+
+--- RECEIVER DATA ---
+RSSI: -49 dBm
+SNR: 9.75 dB
+====================================
+DATA,1292,7,125,5,10,0,NA,NA,0,-49,9.75
+
+====================================
+Packet ID: 1293
+
+--- TRANSMITTER DATA ---
+Spreading Factor: SF7
+Bandwidth: 125 kHz
+Coding Rate: 4/5
+TX Power: 10 dBm
+
+--- GPS DATA ---
+GPS Status: NO FIX
+Latitude: N/A
+Longitude: N/A
+Satellites: 0
+
+--- RECEIVER DATA ---
+RSSI: -50 dBm
+SNR: 9.50 dB
+====================================
+DATA,1293,7,125,5,10,0,NA,NA,0,-50,9.50
+
+====================================
+Packet ID: 1294
+
+--- TRANSMITTER DATA ---
+Spreading Factor: SF7
+Bandwidth: 125 kHz
+Coding Rate: 4/5
+TX Power: 10 dBm
+
+--- GPS DATA ---
+GPS Status: NO FIX
+Latitude: N/A
+Longitude: N/A
+Satellites: 0
+
+--- RECEIVER DATA ---
+RSSI: -50 dBm
+SNR: 9.75 dB
+====================================
+DATA,1294,7,125,5,10,0,NA,NA,0,-50,9.75
+
+====================================
+Packet ID: 1295
+
+--- TRANSMITTER DATA ---
+Spreading Factor: SF7
+Bandwidth: 125 kHz
+Coding Rate: 4/5
+TX Power: 10 dBm
+
+--- GPS DATA ---
+GPS Status: NO FIX
+Latitude: N/A
+Longitude: N/A
+Satellites: 0
+
+--- RECEIVER DATA ---
+RSSI: -49 dBm
+SNR: 10.00 dB
+====================================
+DATA,1295,7,125,5,10,0,NA,NA,0,-49,10.00
+
+====================================
+Packet ID: 1296
+
+--- TRANSMITTER DATA ---
+Spreading Factor: SF7
+Bandwidth: 125 kHz
+Coding Rate: 4/5
+TX Power: 10 dBm
+
+--- GPS DATA ---
+GPS Status: NO FIX
+Latitude: N/A
+Longitude: N/A
+Satellites: 0
+
+--- RECEIVER DATA ---
+RSSI: -49 dBm
+SNR: 10.00 dB
+====================================
+DATA,1296,7,125,5,10,0,NA,NA,0,-49,10.00
+
+====================================
+Packet ID: 1297
+
+--- TRANSMITTER DATA ---
+Spreading Factor: SF7
+Bandwidth: 125 kHz
+Coding Rate: 4/5
+TX Power: 10 dBm
+
+--- GPS DATA ---
+GPS Status: NO FIX
+Latitude: N/A
+Longitude: N/A
+Satellites: 0
+
+--- RECEIVER DATA ---
+RSSI: -49 dBm
+SNR: 10.00 dB
+====================================
+DATA,1297,7,125,5,10,0,NA,NA,0,-49,10.00
+

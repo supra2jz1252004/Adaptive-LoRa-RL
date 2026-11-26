@@ -1,0 +1,13 @@
+{
+  "version": "DEMO8_EXPERIMENT_1",
+  "pair": "Identify the actual TX and RX boards",
+  "expires_utc": null,
+  "antennas_attached": false,
+  "rf_basis": {
+    "kind": "equipment_specifications",
+    "tx_erp_upper_dbm": null,
+    "rx_erp_upper_dbm": null,
+    "reference": "",
+    "equipment_applicability_reference": ""
+  }
+}

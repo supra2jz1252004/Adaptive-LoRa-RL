@@ -1,0 +1,240 @@
+{
+  "declared_utc": "2026-10-07T18:07:17.231132+00:00",
+  "before_training": true,
+  "configuration": {
+    "configuration_version": "6B.0",
+    "primary_algorithm": "DCTS_V1",
+    "secondary_algorithm": "DCUCB_V1",
+    "context_count": 12,
+    "action_mask_name": "PHASE6B_BANDIT_BENCHMARK24",
+    "action_ids": [
+      1,
+      2,
+      3,
+      9,
+      13,
+      14,
+      15,
+      18,
+      25,
+      26,
+      27,
+      33,
+      37,
+      38,
+      39,
+      42,
+      49,
+      50,
+      51,
+      61,
+      62,
+      63,
+      66,
+      69
+    ],
+    "pdr_bins": [
+      "[0,0.5)",
+      "[0.5,0.9)",
+      "[0.9,1)",
+      "{1}"
+    ],
+    "burst_bins": [
+      "0",
+      "1..2",
+      ">=3"
+    ],
+    "prior": [
+      1.0,
+      1.0
+    ],
+    "effective_window_weight": 1.0,
+    "primary_discount": 0.98,
+    "lambda_sensitivities": [
+      1.0,
+      0.95
+    ],
+    "target": 0.9,
+    "min_effective_evidence": 3.0,
+    "zero_evidence_tolerance": 1e-12,
+    "ucb_coefficient": 1.0,
+    "ucb_small_epsilon": 1e-12,
+    "initial_action": 1,
+    "bootstrap_windows": 1,
+    "epochs": 100,
+    "selection_epochs": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100
+    ],
+    "diagnostic_only_epochs": [
+      25,
+      75
+    ],
+    "learner_seeds": [
+      7100,
+      7101,
+      7102,
+      7103,
+      7104
+    ],
+    "primary_window": 10,
+    "sensitivity_windows": [
+      5,
+      20
+    ],
+    "optional_action_aware_context_ablation": false,
+    "experiment_groups": [
+      {
+        "algorithm": "DCTS_V1",
+        "window_size": 10,
+        "discount": 0.98
+      },
+      {
+        "algorithm": "DCUCB_V1",
+        "window_size": 10,
+        "discount": 0.98
+      },
+      {
+        "algorithm": "DCTS_V1",
+        "window_size": 10,
+        "discount": 1.0
+      },
+      {
+        "algorithm": "DCTS_V1",
+        "window_size": 10,
+        "discount": 0.95
+      },
+      {
+        "algorithm": "DCTS_V1",
+        "window_size": 5,
+        "discount": 0.98
+      },
+      {
+        "algorithm": "DCTS_V1",
+        "window_size": 20,
+        "discount": 0.98
+      }
+    ],
+    "train_seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011
+    ],
+    "validation_seeds": [
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005
+    ],
+    "test_seeds": [
+      3000,
+      3001,
+      3002,
+      3003,
+      3004,
+      3005,
+      3006,
+      3007,
+      3008,
+      3009,
+      3010,
+      3011
+    ],
+    "reward": {
+      "target": 0.9,
+      "shortfall_multiplier": 4.0,
+      "payload_bytes": 32,
+      "airtime_weight": 1.0,
+      "energy_weight": 0.0,
+      "switching_weight": 0.0
+    },
+    "selection_order": [
+      "target_fraction_desc",
+      "pdr_desc",
+      "zero_rx_fraction_asc",
+      "airtime_asc",
+      "mean_reward_desc",
+      "switches_asc",
+      "epoch_asc",
+      "learner_seed_asc"
+    ],
+    "rng": {
+      "thompson": "random.Random(learner_seed)",
+      "session_shuffle": "random.Random(learner_seed + 100000)",
+      "ties": "DETERMINISTIC; no tie RNG; DCUCB varies by session-shuffle RNG only"
+    },
+    "discount_timing": "ONE_GLOBAL_TICK_BEFORE_EACH_TRAIN_UPDATE; no tick for bootstrap/validation/test; carries across TRAIN sessions",
+    "evidence_storage": "Lazy per-cell age: stored success/failure * lambda**(global_tick-last_update_tick); mathematically global discount",
+    "frozen_evaluation": "Both algorithms use Beta posterior mean and effective evidence; no UCB bonus, Thompson draw, decay or update",
+    "sample_efficiency": {
+      "budgets": [
+        10,
+        25,
+        50,
+        75,
+        100
+      ],
+      "q_missing_exact_epochs": [
+        25,
+        75
+      ],
+      "q_brackets": {
+        "25": [
+          20,
+          30
+        ],
+        "75": [
+          70,
+          80
+        ]
+      },
+      "interpolation": false,
+      "q_retraining": false,
+      "note": "Show all five learners at actual saved epochs; bracket rows are not exact 25%/75% measurements. Diagnostic 25/75 snapshots cannot win checkpoint selection."
+    },
+    "historical_training": false,
+    "hardware_access": false,
+    "phase7_started": false,
+    "physical_action_mask_final": false,
+    "phase6_build_id": "b893b9679aa9eba3a6e79438",
+    "q_model_id": "369939d72126e22db5615161",
+    "q_selection_id": "362f6fa061a6043b66d2377a",
+    "phase5_build_id": "f0435d7a6d09ccdf32268391",
+    "output_labels": [
+      "SIMULATED",
+      "NOT PHYSICAL MEASUREMENT",
+      "SIMULATION-TRAINED",
+      "NOT PRODUCTION APPROVED"
+    ]
+  },
+  "configuration_sha256": "ab54d60a39df83b88ffc10ae23569daedc6ec73275c1abcaa32ee40e7984c295",
+  "phase6_manifest_sha256": "ca3ffec06e0288e7d02243ad0a78363753a5ddfd1eb888b704d41ecb820e6ff7",
+  "phase5_manifest_sha256": "370251995474a7b2ab4306b87d2456703d1771a4815bbda1ac72f108764173f4",
+  "context_source": "No frozen bandit context count found; user-authorized 12-context definition, using exact Phase6 bins.",
+  "protocol_notes": [
+    "All 30 selections/6 representatives frozen before enabling TEST.",
+    "Primary DCTS is trained, frozen, round-trip checked and validation-tested before window-sensitivity training.",
+    "360 snapshots retained: 300 selection-eligible and 60 diagnostic-only.",
+    "No lifetime evidence reset between TRAIN sessions; frozen evaluation never adapts.",
+    "TEST channels were already visible in prior phases; this is predeclaration before new learner training, not virgin test data."
+  ]
+}
